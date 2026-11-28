@@ -575,6 +575,7 @@
     <ul class="nav-links">
       <li><a href="index.html#new-drop" class="">NEW DROP</a></li>
       <li><a href="shop.html" class="active">SHOP ALL</a></li>
+      <li><a href="mugs.html">MUGS</a></li>
       <li><a href="index.html#collections" class="">COLLECTIONS</a></li>
       <li><a href="customize.html" class="">CUSTOMIZE</a></li>
       <li><a href="offers.html" class="">OFFERS</a></li>
@@ -748,12 +749,12 @@
 
                 <h1 id="detail-name" style="font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.1; color: var(--text-main); margin-bottom: 14px;">Product Name</h1>
                 
-                <!-- Black Friday Deal Banner (live or teaser) -->
-                <div id="bf-detail-badge-wrap" style="display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding: 8px 14px; border-radius: 10px; background: linear-gradient(135deg, #0A0A0C 0%, #8B0000 100%); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.45); width: fit-content; transition: opacity 0.3s ease;">
-                    <span id="bf-detail-deal-label" style="font-family: 'Anta', sans-serif; font-size: 0.72rem; font-weight: 900; letter-spacing: 1px;">BLACK FRIDAY DEAL</span>
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: #FFFFFF; background: rgba(255,255,255,0.12); padding: 2px 8px; border-radius: 999px;"><span id="bf-detail-countdown-text">--:--:--</span></span>
+                <!-- Christmas / Festive Deal Banner -->
+                <div id="bf-detail-badge-wrap" style="display: none; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px 16px; border-radius: 50px; background: linear-gradient(135deg, #15803d 0%, #8B0000 100%); color: #FFFFFF; border: 1.5px solid rgba(251, 191, 36, 0.45); width: fit-content; transition: opacity 0.3s ease; box-shadow: 0 4px 15px rgba(21,128,61,0.25);">
+                    <span id="bf-detail-deal-label" style="font-family: 'Anta', sans-serif; font-size: 0.74rem; font-weight: 900; letter-spacing: 1px;">🎄 CHRISTMAS SPECIAL DEAL</span>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: #FBBF24; background: rgba(0,0,0,0.25); padding: 2px 8px; border-radius: 999px;"><span id="bf-detail-countdown-text">FESTIVE OFFER</span></span>
                 </div>
-                <div id="bf-detail-teaser-hint" style="display: none; font-size: 0.78rem; color: #B91C1C; margin-bottom: 8px; font-weight: 700; opacity: 0.85;"></div>
+                <div id="bf-detail-teaser-hint" style="display: none; font-size: 0.78rem; color: #15803d; margin-bottom: 8px; font-weight: 700;"></div>
 
                 <!-- Price Display -->
                 <div class="detail-price-wrapper" style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
@@ -772,7 +773,7 @@
             <!-- Size Selector -->
             <div>
                 <div class="option-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <span style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-main);">Select Size</span>
+                    <span id="pd-size-section-title" style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-main);">Select Size</span>
                     <span id="selected-size-label" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">Choose your fit</span>
                 </div>
                 <div class="size-chips" id="detail-sizes">
@@ -854,10 +855,10 @@
             <div class="editorial-specs-accordions" style="margin-top: 24px; border-top: 1px solid var(--border-fine); padding-top: 16px; display: flex; flex-direction: column; gap: 12px;">
                 <details style="border: 1px solid var(--border-fine); border-radius: 14px; padding: 12px 18px; background: #FAFAFA; cursor: pointer;" open>
                     <summary style="font-family: var(--font-headline); font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; color: #0A0A0A; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center;">
-                        <span>Fabric & Garment Construction</span>
+                        <span id="accordion-fabric-title">Fabric & Garment Construction</span>
                         <i data-lucide="chevron-down" style="width: 16px; height: 16px; color: var(--dark-red);"></i>
                     </summary>
-                    <p style="font-size: 0.85rem; color: #525B6C; line-height: 1.6; margin: 10px 0 0;">
+                    <p id="accordion-fabric-desc" style="font-size: 0.85rem; color: #525B6C; line-height: 1.6; margin: 10px 0 0;">
                         Engineered with bespoke 220 GSM 100% combed cotton, bio-washed for an ultra-smooth hand-feel, zero shrinkage, and double-needle reinforced stitching designed to maintain shape through repeated wears.
                     </p>
                 </details>
@@ -874,10 +875,10 @@
 
                 <details style="border: 1px solid var(--border-fine); border-radius: 14px; padding: 12px 18px; background: #FAFAFA; cursor: pointer;">
                     <summary style="font-family: var(--font-headline); font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; color: #0A0A0A; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center;">
-                        <span>7-Day Sizing Exchange Guarantee</span>
+                        <span id="accordion-guarantee-title">7-Day Sizing Exchange Guarantee</span>
                         <i data-lucide="chevron-down" style="width: 16px; height: 16px; color: var(--dark-red);"></i>
                     </summary>
-                    <p style="font-size: 0.85rem; color: #525B6C; line-height: 1.6; margin: 10px 0 0;">
+                    <p id="accordion-guarantee-desc" style="font-size: 0.85rem; color: #525B6C; line-height: 1.6; margin: 10px 0 0;">
                         Unwashed, unworn pieces with tags attached qualify for an instant size or color exchange within 7 days of delivery. Instant WhatsApp concierge support available 24/7.
                     </p>
                 </details>
@@ -1206,6 +1207,12 @@
                 }
             });
 
+            const isMug = Boolean(
+                String(product.category || '').toLowerCase().includes('mug') ||
+                String(product.name || '').toLowerCase().includes('mug') ||
+                Boolean(product.isMug)
+            );
+
             if (images.length > 1) {
                 if (dotsContainer) dotsContainer.style.display = 'flex';
                 document.getElementById('prev-btn').style.display = 'flex';
@@ -1219,7 +1226,37 @@
 
             const descEl = document.getElementById('detail-desc');
             if (descEl) {
-                descEl.innerText = product.desc || 'A signature Python archive piece, cut with intent and finished by hand for everyday wear.';
+                if (product.desc && product.desc.trim()) {
+                    descEl.innerText = product.desc;
+                } else if (isMug) {
+                    descEl.innerText = 'Premium Grade-A ceramic mug engineered for daily durability. Featuring 360-degree vibrant wrap print, comfortable C-handle grip, and 100% microwave and dishwasher safe build.';
+                } else {
+                    descEl.innerText = 'A signature Python archive piece, cut with intent and finished by hand for everyday wear.';
+                }
+            }
+
+            // Accordions adapting to Mug vs Apparel
+            const fabTitle = document.getElementById('accordion-fabric-title');
+            const fabDesc = document.getElementById('accordion-fabric-desc');
+            const guarTitle = document.getElementById('accordion-guarantee-title');
+            const guarDesc = document.getElementById('accordion-guarantee-desc');
+            const sizeSecTitle = document.getElementById('pd-size-section-title');
+            const sizeChartLink = document.getElementById('size-chart-link');
+
+            if (isMug) {
+                if (fabTitle) fabTitle.innerText = "Ceramic Build & Print Quality";
+                if (fabDesc) fabDesc.innerText = "Crafted from heavyweight Grade-A ceramic with an ergonomic C-handle. Features 360-degree high-definition sublimation wrap print that will not fade, crack, or peel. 100% microwave and dishwasher safe for everyday use.";
+                if (guarTitle) guarTitle.innerText = "100% Safe Delivery & Breakage Guarantee";
+                if (guarDesc) guarDesc.innerText = "All ceramic mugs are packed in heavy shockproof drop-tested protective boxes. If your mug arrives cracked or damaged during transit, simply send us a photo on WhatsApp within 7 days for an instant, free replacement delivered to your doorstep.";
+                if (sizeSecTitle) sizeSecTitle.innerText = "Select Capacity / Size";
+                if (sizeChartLink) sizeChartLink.style.display = 'none';
+            } else {
+                if (fabTitle) fabTitle.innerText = "Fabric & Garment Construction";
+                if (fabDesc) fabDesc.innerText = "Engineered with bespoke 220 GSM 100% combed cotton, bio-washed for an ultra-smooth hand-feel, zero shrinkage, and double-needle reinforced stitching designed to maintain shape through repeated wears.";
+                if (guarTitle) guarTitle.innerText = "7-Day Sizing Exchange Guarantee";
+                if (guarDesc) guarDesc.innerText = "Unwashed, unworn pieces with tags attached qualify for an instant size or color exchange within 7 days of delivery. Instant WhatsApp concierge support available 24/7.";
+                if (sizeSecTitle) sizeSecTitle.innerText = "Select Size";
+                if (sizeChartLink && (product.sizeChartImg || product.sizeChart)) sizeChartLink.style.display = 'flex';
             }
 
             // Size selector
@@ -1388,6 +1425,7 @@
 
         function slideImage(dir, isAuto = false) {
             const images = getProductImages(product);
+            if (images.length <= 1) return;
             currentSlide += dir;
             if (currentSlide >= images.length) currentSlide = 0;
             if (currentSlide < 0) currentSlide = images.length - 1;
@@ -1496,15 +1534,15 @@
                     if (isBFLive) {
                         bfWrap.style.display = 'inline-flex';
                         bfWrap.style.opacity = '1';
-                        if (bfLabel) bfLabel.textContent = 'BLACK FRIDAY DEAL';
+                        if (bfLabel) bfLabel.textContent = '🎄 CHRISTMAS SPECIAL DEAL';
                         if (teaserHint) teaserHint.style.display = 'none';
                     } else if (isBFTeaser) {
                         bfWrap.style.display = 'inline-flex';
-                        bfWrap.style.opacity = '0.7';
-                        if (bfLabel) bfLabel.textContent = '🔒 BLACK FRIDAY PREVIEW';
+                        bfWrap.style.opacity = '0.85';
+                        if (bfLabel) bfLabel.textContent = '🎁 HOLIDAY OFFER PREVIEW';
                         if (teaserHint) {
                             teaserHint.style.display = 'block';
-                            teaserHint.innerHTML = `⚡ Drops to <strong>Rs. ${Number(product.blackFridayPrice).toLocaleString()}</strong> on Friday Nov 27! Current checkout applies standard price.`;
+                            teaserHint.innerHTML = `🎄 Holiday Special: drops to <strong>Rs. ${Number(product.blackFridayPrice).toLocaleString()}</strong> during the Christmas promotion.`;
                         }
                     } else {
                         bfWrap.style.display = 'none';

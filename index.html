@@ -1665,6 +1665,7 @@
     <ul class="nav-links">
       <li><a href="#new-drop" class="active">NEW DROP</a></li>
       <li><a href="shop.html">SHOP ALL</a></li>
+      <li><a href="mugs.html">MUGS</a></li>
       <li><a href="#collections">COLLECTIONS</a></li>
       <li><a href="customize.html">CUSTOMIZE</a></li>
       <li><a href="offers.html">OFFERS</a></li>
@@ -1754,6 +1755,13 @@
           <span class="drawer-num">03</span>
           <i data-lucide="shirt" style="width: 18px; height: 18px;"></i>
           <span>SHOP ALL</span>
+        </div>
+      </a>
+      <a href="mugs.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">04</span>
+          <i data-lucide="coffee" style="width: 18px; height: 18px;"></i>
+          <span>MUGS</span>
         </div>
       </a>
       <a href="customize.html" class="drawer-link">
@@ -2166,56 +2174,727 @@
     </section>
 
     <!-- ================================================================
-         BLACK FRIDAY COUNTDOWN SHOWCASE SECTION
+         CHRISTMAS & HOLIDAY SALE COUNTDOWN SHOWCASE SECTION (ULTRA 3D DEPTH & SMOOTH PARALLAX)
          ================================================================ -->
-    <section class="bf-home-section" id="black-friday-home-section" aria-label="Black Friday Sale Countdown">
-      <div class="bf-home-banner">
-        <div class="bf-home-left">
-          <div class="bf-status-pill" id="bf-home-status-pill">
-            <span class="bf-live-dot"></span> BLACK FRIDAY EVENT • LIVE NOW
-          </div>
-          <h2 class="bf-home-title">BLACK FRIDAY <span>ARCHIVE DROP</span></h2>
-          <p class="bf-home-sub">
-            Exclusive limited-time price drops on selected heavyweight pieces. Discounts deactivate and regular prices automatically restore when the timer hits zero.
-          </p>
-          <div class="bf-home-actions">
-            <button type="button" class="bf-cta-btn" onclick="activateHomeBlackFridayDeals()">
-              <i data-lucide="flame" style="width: 15px; height: 15px;"></i> SHOP BLACK FRIDAY DEALS
-            </button>
-            <a href="shop.html?filter=blackfriday" class="bf-cta-secondary">
-              VIEW ALL IN SHOP <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
-            </a>
-          </div>
-        </div>
+    <style>
+      /* 3D Perspective Canvas Container */
+      .xmas-3d-scene {
+        perspective: 1200px;
+        transform-style: preserve-3d;
+        position: relative;
+        padding: 4px;
+      }
 
-        <div class="bf-home-right">
-          <span class="bf-timer-caption">OFFER ENDS IN</span>
-          <div id="bf-home-timer-row">
-            <div class="bf-timer-grid">
-              <div class="bf-time-box">
-                <span class="bf-time-val" id="bf-days">00</span>
-                <span class="bf-time-lbl">Days</span>
-              </div>
-              <span class="bf-time-sep">:</span>
-              <div class="bf-time-box">
-                <span class="bf-time-val" id="bf-hours">00</span>
-                <span class="bf-time-lbl">Hours</span>
-              </div>
-              <span class="bf-time-sep">:</span>
-              <div class="bf-time-box">
-                <span class="bf-time-val" id="bf-mins">00</span>
-                <span class="bf-time-lbl">Mins</span>
-              </div>
-              <span class="bf-time-sep">:</span>
-              <div class="bf-time-box">
-                <span class="bf-time-val" id="bf-secs">00</span>
-                <span class="bf-time-lbl">Secs</span>
+      .xmas-snow-banner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background: linear-gradient(170deg, #FFFFFF 0%, #F5FAF7 35%, #E9F4EE 70%, #FFFFFF 100%);
+        border: 2px solid rgba(226, 239, 233, 0.9);
+        box-shadow: 
+          0 35px 80px -15px rgba(220, 20, 60, 0.18),
+          0 20px 40px -10px rgba(21, 128, 61, 0.12),
+          0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+          0 2px 10px rgba(0, 0, 0, 0.04);
+        padding: 44px 48px;
+        display: grid;
+        grid-template-columns: 1.25fr auto;
+        align-items: center;
+        gap: 36px;
+        color: #0A0A0A;
+        transform-style: preserve-3d;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+      }
+      .xmas-snow-banner:hover {
+        box-shadow: 
+          0 45px 100px -12px rgba(220, 20, 60, 0.24),
+          0 25px 50px -10px rgba(21, 128, 61, 0.18),
+          0 0 0 1.5px rgba(255, 255, 255, 0.95) inset;
+      }
+
+      /* 3D Dynamic Specular Light Glare */
+      .xmas-3d-glare {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 30%), rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 65%);
+        pointer-events: none !important;
+        z-index: 5;
+        mix-blend-mode: overlay;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+
+      /* 3D Layer 1: Distant Misty Sky & Soft Glow */
+      .xmas-sky-glow {
+        position: absolute;
+        top: -60px;
+        right: 15%;
+        width: 380px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(220, 20, 60, 0.1) 0%, rgba(34, 197, 94, 0.08) 50%, transparent 75%);
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: 1;
+        transform: translateZ(-30px);
+      }
+
+      /* 3D Layer 2: Deep Background Mountain Peaks (Smooth Parallax) */
+      .xmas-mountains-back {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.75;
+        transform: translateZ(-20px) scale(1.02);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 3D Layer 3: Foreground Snow Ridge & Pine Trees */
+      .xmas-mountains-front {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.98;
+        transform: translateZ(5px);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 3D Layer 4: Multi-Layer Falling Snowflakes */
+      .xmas-snowfall {
+        position: absolute;
+        inset: 0;
+        pointer-events: none !important;
+        z-index: 4;
+        overflow: hidden;
+        transform: translateZ(25px);
+      }
+      .snow-flake {
+        position: absolute;
+        color: #FFFFFF;
+        text-shadow: 0 0 10px rgba(180, 20, 40, 0.35), 0 0 5px rgba(255, 255, 255, 1);
+        user-select: none;
+        animation: snowDrift 8s linear infinite;
+        opacity: 0.9;
+        will-change: transform;
+      }
+      @keyframes snowDrift {
+        0% { transform: translateY(-25px) translateX(0) rotate(0deg); opacity: 0; }
+        15% { opacity: 0.95; }
+        85% { opacity: 0.9; }
+        100% { transform: translateY(420px) translateX(30px) rotate(360deg); opacity: 0; }
+      }
+      .sf-1 { left: 6%; font-size: 1.4rem; animation-duration: 7s; animation-delay: 0s; }
+      .sf-2 { left: 20%; font-size: 0.95rem; animation-duration: 9.5s; animation-delay: 1.5s; }
+      .sf-3 { left: 35%; font-size: 1.7rem; animation-duration: 6.8s; animation-delay: 3s; filter: blur(0.5px); }
+      .sf-4 { left: 52%; font-size: 1.1rem; animation-duration: 8.2s; animation-delay: 0.8s; }
+      .sf-5 { left: 68%; font-size: 1.6rem; animation-duration: 7.6s; animation-delay: 2.2s; }
+      .sf-6 { left: 82%; font-size: 1.05rem; animation-duration: 9s; animation-delay: 4s; }
+      .sf-7 { left: 93%; font-size: 1.4rem; animation-duration: 7.2s; animation-delay: 1.2s; }
+      .sf-8 { left: 44%; font-size: 0.85rem; animation-duration: 10.5s; animation-delay: 2.7s; }
+
+      /* 3D Layer 5: Elevated Typography & Controls (High z-axis Depth with 3D Emboss & Extrusion) */
+      .xmas-content-left {
+        position: relative;
+        z-index: 20;
+        pointer-events: auto !important;
+        transform: translateZ(35px);
+        transform-style: preserve-3d;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .xmas-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #EF4444 0%, #DC143C 45%, #991B1B 100%);
+        color: #FFFFFF;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 
+          0 8px 20px -3px rgba(220, 20, 60, 0.45),
+          0 4px 0 #7F1D1D,
+          0 1px 0 rgba(255, 255, 255, 0.8) inset;
+        margin-bottom: 16px;
+        transform: translateZ(20px);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .xmas-status-badge:hover {
+        transform: translateZ(26px) translateY(-2px);
+        box-shadow: 
+          0 12px 25px -2px rgba(220, 20, 60, 0.55),
+          0 5px 0 #7F1D1D,
+          0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      }
+      .xmas-status-badge .xmas-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 0 12px #FFFFFF, 0 0 4px #FFFFFF;
+        animation: bfPulseDot 1.4s infinite ease-in-out;
+      }
+      .xmas-title-display {
+        font-family: 'Anta', sans-serif;
+        font-size: clamp(2.1rem, 4vw, 3.4rem);
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #0A0A0A;
+        /* 3D Extrusion Lettering Shadows */
+        text-shadow: 
+          0 1px 0 #E2E8F0,
+          0 2px 0 #CBD5E1,
+          0 3px 0 #94A3B8,
+          0 8px 18px rgba(0, 0, 0, 0.1);
+        transform: translateZ(30px);
+      }
+      .xmas-title-display .red-text {
+        color: #DC143C;
+        text-shadow: 
+          0 1px 0 #FCA5A5,
+          0 2px 0 #F87171,
+          0 3px 0 #DC143C,
+          0 4px 0 #991B1B,
+          0 10px 22px rgba(220, 20, 60, 0.35);
+      }
+      .xmas-title-display .green-text {
+        color: #15803d;
+        text-shadow: 
+          0 1px 0 #86EFAC,
+          0 2px 0 #4ADE80,
+          0 3px 0 #16A34A,
+          0 4px 0 #14532D,
+          0 10px 22px rgba(21, 128, 61, 0.35);
+      }
+      .xmas-desc-text {
+        color: #475569;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        max-width: 580px;
+        margin: 0 0 26px;
+        font-weight: 500;
+        transform: translateZ(15px);
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
+      .xmas-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 30px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #EF4444 0%, #DC143C 45%, #8B0000 100%);
+        color: #FFFFFF !important;
+        font-family: 'Anta', sans-serif;
+        font-size: 0.84rem;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        position: relative;
+        z-index: 30;
+        pointer-events: auto !important;
+        /* 3D Button Extrusion Edge & Cast Shadow */
+        box-shadow: 
+          0 12px 28px rgba(220, 20, 60, 0.45),
+          0 4px 0 #5B0000,
+          0 1px 0 rgba(255, 255, 255, 0.7) inset,
+          0 6px 12px rgba(0, 0, 0, 0.15);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateZ(28px);
+      }
+      .xmas-btn-primary:hover {
+        transform: translateZ(36px) translateY(-3px) scale(1.02);
+        box-shadow: 
+          0 16px 36px rgba(220, 20, 60, 0.58),
+          0 6px 0 #5B0000,
+          0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      }
+      .xmas-btn-primary:active {
+        transform: translateZ(20px) translateY(2px);
+        box-shadow: 
+          0 6px 16px rgba(220, 20, 60, 0.35),
+          0 1px 0 #5B0000;
+      }
+      .xmas-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        color: #0A0A0A !important;
+        font-family: 'Anta', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1.5px solid #E2E8F0;
+        position: relative;
+        z-index: 30;
+        pointer-events: auto !important;
+        cursor: pointer;
+        /* 3D Bevel Shadow */
+        box-shadow: 
+          0 8px 20px rgba(0, 0, 0, 0.06),
+          0 3px 0 #CBD5E1,
+          0 1px 0 #FFFFFF inset;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateZ(24px);
+      }
+      .xmas-btn-secondary:hover {
+        background: #FFFFFF;
+        border-color: #DC143C;
+        color: #DC143C;
+        transform: translateZ(30px) translateY(-2px);
+        box-shadow: 
+          0 12px 26px rgba(220, 20, 60, 0.15),
+          0 4px 0 #FDA4AF,
+          0 1px 0 #FFFFFF inset;
+      }
+      .xmas-btn-secondary:active {
+        transform: translateZ(18px) translateY(2px);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06), 0 1px 0 #CBD5E1;
+      }
+
+      /* 3D Layer 6: Right Countdown Timer (Floating 3D Glass Box with Extrusion Pillars) */
+      .xmas-content-right {
+        position: relative;
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+        transform: translateZ(40px);
+        transform-style: preserve-3d;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .xmas-countdown-caption {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 2.2px;
+        color: #DC143C;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(220, 20, 60, 0.08);
+        border: 1px solid rgba(220, 20, 60, 0.25);
+        box-shadow: 0 4px 12px rgba(220, 20, 60, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        transform: translateZ(15px);
+      }
+      .xmas-timer-grid {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transform-style: preserve-3d;
+      }
+      .xmas-timer-box {
+        min-width: 86px;
+        padding: 16px 14px 14px;
+        border-radius: 20px;
+        background: linear-gradient(175deg, #FFFFFF 0%, #F9FBFB 60%, #EEF5F1 100%);
+        backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        /* Multi-depth 3D Pedestal Box Shadow */
+        box-shadow: 
+          0 18px 38px -5px rgba(0, 0, 0, 0.09),
+          0 6px 0 #D1E3D9,
+          0 12px 18px rgba(21, 128, 61, 0.08),
+          inset 0 1px 0 #FFFFFF,
+          inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+        text-align: center;
+        transform: translateZ(25px);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .xmas-timer-box:hover {
+        transform: translateZ(38px) translateY(-5px);
+        box-shadow: 
+          0 26px 45px -4px rgba(0, 0, 0, 0.14),
+          0 9px 0 #CBD5E1,
+          0 16px 24px rgba(220, 20, 60, 0.12),
+          inset 0 1.5px 0 #FFFFFF;
+      }
+      .xmas-timer-val {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(1.85rem, 2.9vw, 2.5rem);
+        font-weight: 900;
+        line-height: 1;
+        color: #0A0A0A;
+        /* 3D Digit Stamp Shadow */
+        text-shadow: 
+          0 1px 0 #E2E8F0,
+          0 2px 0 #CBD5E1,
+          0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+      .xmas-timer-lbl {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        color: #64748B;
+        text-transform: uppercase;
+      }
+      .xmas-timer-sep {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #DC143C;
+        margin-top: -14px;
+        text-shadow: 
+          0 1px 0 #FCA5A5,
+          0 2px 0 #DC143C,
+          0 6px 14px rgba(220, 20, 60, 0.35);
+        transform: translateZ(20px);
+      }
+      .xmas-timer-val {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+        font-weight: 900;
+        line-height: 1;
+        color: #0A0A0A;
+      }
+      .xmas-timer-lbl {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        color: #6B7280;
+        text-transform: uppercase;
+      }
+      .xmas-timer-sep {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #DC143C;
+        margin-top: -12px;
+        text-shadow: 0 2px 8px rgba(220, 20, 60, 0.3);
+      }
+
+      @media (max-width: 960px) {
+        .xmas-snow-banner {
+          grid-template-columns: 1fr;
+          padding: 30px 24px;
+          gap: 26px;
+        }
+        .xmas-content-right {
+          align-items: flex-start;
+          transform: none !important;
+        }
+        .xmas-content-left {
+          transform: none !important;
+        }
+        .xmas-snow-banner {
+          transform: none !important;
+        }
+      }
+      @media (max-width: 520px) {
+        .xmas-snow-banner {
+          padding: 24px 18px;
+          border-radius: 20px;
+        }
+        .xmas-timer-grid {
+          gap: 6px;
+          width: 100%;
+          justify-content: space-between;
+        }
+        .xmas-timer-box {
+          min-width: 0;
+          flex: 1;
+          padding: 10px 6px;
+        }
+        .xmas-timer-sep {
+          font-size: 1rem;
+        }
+      }
+    </style>
+
+    <section class="bf-home-section" id="black-friday-home-section" aria-label="Christmas & Holiday Sale Countdown">
+      <div class="xmas-3d-scene" id="xmas-3d-scene">
+        <div class="xmas-snow-banner" id="xmas-banner-card">
+          <!-- 3D Specular Interactive Glare -->
+          <div class="xmas-3d-glare" id="xmas-glare"></div>
+
+          <!-- Ambient Sky Color Halo -->
+          <div class="xmas-sky-glow"></div>
+
+          <!-- 3D Layer 2: Deep Mountain Peaks Background (Parallax Layer) -->
+          <svg class="xmas-mountains-back" id="xmas-mountains-back" viewBox="0 0 1200 360" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mtnBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2F0E8"/>
+                <stop offset="100%" stop-color="#FFFFFF"/>
+              </linearGradient>
+            </defs>
+            <!-- Back Majestic Snow Mountain Peaks -->
+            <polygon points="0,360 0,170 140,85 280,210 420,95 560,225 720,70 880,200 1020,90 1200,165 1200,360" fill="url(#mtnBackGrad)" opacity="0.85"/>
+            <!-- Pure White Crisp Snow Caps on Back Mountains -->
+            <polygon points="140,85 105,120 125,125 140,110 155,125 175,120" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+            <polygon points="420,95 385,130 405,135 420,120 435,135 455,130" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+            <polygon points="720,70 680,110 705,115 720,100 735,115 760,110" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+            <polygon points="1020,90 985,125 1005,130 1020,115 1035,130 1055,125" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+          </svg>
+
+          <!-- 3D Layer 3: Foreground Snow Ridge Mountains & Pine Trees -->
+          <svg class="xmas-mountains-front" id="xmas-mountains-front" viewBox="0 0 1200 360" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mtnFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F1F8F4"/>
+                <stop offset="60%" stop-color="#E8F4EC"/>
+                <stop offset="100%" stop-color="#FFFFFF"/>
+              </linearGradient>
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.08"/>
+              </filter>
+            </defs>
+
+            <!-- Front Snow Ridge Mountains (Crisp Winter White with Depth Shadow) -->
+            <polygon points="0,360 0,220 180,130 360,260 540,140 740,270 910,135 1100,240 1200,190 1200,360" fill="url(#mtnFrontGrad)" filter="url(#softShadow)"/>
+            <!-- Snow Caps on Front Ridge with 3D Shading -->
+            <polygon points="180,130 140,170 165,175 180,155 195,175 220,170" fill="#FFFFFF"/>
+            <polygon points="540,140 500,180 525,185 540,165 555,185 580,180" fill="#FFFFFF"/>
+            <polygon points="910,135 870,175 895,180 910,160 925,180 950,175" fill="#FFFFFF"/>
+
+            <!-- Rolling Foreground Snow Banks (Curved Depth) -->
+            <path d="M0,285 Q160,260 320,288 T640,275 T960,292 T1200,270 L1200,360 L0,360 Z" fill="#FFFFFF" filter="drop-shadow(0 -3px 8px rgba(0,0,0,0.03))"/>
+
+            <!-- Clustered 3D Winter Christmas Pine Trees with Ruby Baubles & Snow Trim -->
+            <!-- Far Left Pines -->
+            <g opacity="0.95" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.08))">
+              <!-- Tree 1 -->
+              <polygon points="45,290 25,322 35,322 20,344 35,344 15,360 75,360 55,344 70,344 55,322 65,322" fill="#174A37"/>
+              <polygon points="45,290 38,305 45,302 52,305" fill="#FFFFFF"/>
+              <circle cx="45" cy="289" r="3" fill="#DC143C"/>
+              <!-- Tree 2 (Taller, Rich Emerald) -->
+              <polygon points="82,268 62,305 72,305 56,332 72,332 50,360 114,360 92,332 108,332 92,305 102,305" fill="#14532D"/>
+              <polygon points="82,268 73,285 82,280 91,285" fill="#FFFFFF"/>
+              <polygon points="82,305 70,320 82,316 94,320" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="82" cy="267" r="3.5" fill="#FBBF24"/>
+              <circle cx="68" cy="328" r="2.5" fill="#DC143C"/>
+              <circle cx="98" cy="328" r="2.5" fill="#DC143C"/>
+            </g>
+
+            <!-- Middle Pines in the Valley -->
+            <g opacity="0.92" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.06))">
+              <polygon points="492,282 472,315 482,315 468,338 482,338 462,360 522,360 502,338 516,338 502,315 512,315" fill="#166534"/>
+              <polygon points="492,282 483,298 492,294 501,298" fill="#FFFFFF"/>
+              <circle cx="492" cy="281" r="3" fill="#DC143C"/>
+              <circle cx="480" cy="334" r="2.2" fill="#FBBF24"/>
+            </g>
+
+            <!-- Right Christmas Pine Trio -->
+            <g opacity="0.96" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.09))">
+              <!-- Tree 1 -->
+              <polygon points="1068,272 1048,308 1058,308 1042,335 1058,335 1036,360 1100,360 1078,335 1094,335 1078,308 1088,308" fill="#14532D"/>
+              <polygon points="1068,272 1058,290 1068,284 1078,290" fill="#FFFFFF"/>
+              <polygon points="1068,308 1054,324 1068,318 1082,324" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="1068" cy="271" r="3.5" fill="#DC143C"/>
+              <circle cx="1052" cy="330" r="2.5" fill="#FBBF24"/>
+              <circle cx="1084" cy="330" r="2.5" fill="#DC143C"/>
+              <!-- Twin Smaller Tree -->
+              <polygon points="1122,290 1106,318 1114,318 1102,340 1114,340 1098,360 1146,360 1130,340 1142,340 1130,318 1138,318" fill="#166534"/>
+              <polygon points="1122,290 1115,304 1122,300 1129,304" fill="#FFFFFF"/>
+              <circle cx="1122" cy="289" r="2.5" fill="#FBBF24"/>
+            </g>
+          </svg>
+
+          <!-- 3D Layer 4: Multi-Layer Falling Snowflakes -->
+          <div class="xmas-snowfall" aria-hidden="true">
+            <span class="snow-flake sf-1">❄</span>
+            <span class="snow-flake sf-2">❅</span>
+            <span class="snow-flake sf-3">❆</span>
+            <span class="snow-flake sf-4">❄</span>
+            <span class="snow-flake sf-5">❅</span>
+            <span class="snow-flake sf-6">❆</span>
+            <span class="snow-flake sf-7">❄</span>
+            <span class="snow-flake sf-8">❅</span>
+          </div>
+
+          <!-- 3D Layer 5: Left Content Elevation -->
+          <div class="xmas-content-left" id="xmas-left-content">
+            <div class="xmas-status-badge" id="bf-home-status-pill">
+              <span class="xmas-dot"></span> 🎄 CHRISTMAS SPECIAL SALE • LIVE NOW 🎁
+            </div>
+            <h2 class="xmas-title-display">
+              WINTER <span class="red-text">CHRISTMAS</span> <span class="green-text">DROP</span> ⛄
+            </h2>
+            <p class="xmas-desc-text">
+              Immerse in the holiday season with crisp white snow drops, bespoke 360° ceramic mugs, and heavyweight archive apparel. Special festive holiday pricing activated island-wide.
+            </p>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; position: relative; z-index: 50;">
+              <button type="button" class="xmas-btn-primary" id="xmas-shop-deals-btn" onclick="activateHomeBlackFridayDeals()">
+                <i data-lucide="gift" style="width: 17px; height: 17px;"></i> SHOP CHRISTMAS DEALS
+              </button>
+              <a href="shop.html?filter=christmas" class="xmas-btn-secondary" id="xmas-browse-shop-btn">
+                BROWSE CATALOG <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3D Layer 6: Right Live 3D Glass Timer Box -->
+          <div class="xmas-content-right" id="xmas-right-content">
+            <span class="xmas-countdown-caption">
+              <span>❄ HOLIDAY SALE COUNTDOWN ❄</span>
+            </span>
+            <div id="bf-home-timer-row">
+              <div class="xmas-timer-grid">
+                <div class="xmas-timer-box">
+                  <span class="xmas-timer-val" id="bf-days">00</span>
+                  <span class="xmas-timer-lbl">Days</span>
+                </div>
+                <span class="xmas-timer-sep">:</span>
+                <div class="xmas-timer-box">
+                  <span class="xmas-timer-val" id="bf-hours">00</span>
+                  <span class="xmas-timer-lbl">Hours</span>
+                </div>
+                <span class="xmas-timer-sep">:</span>
+                <div class="xmas-timer-box">
+                  <span class="xmas-timer-val" id="bf-mins">00</span>
+                  <span class="xmas-timer-lbl">Mins</span>
+                </div>
+                <span class="xmas-timer-sep">:</span>
+                <div class="xmas-timer-box">
+                  <span class="xmas-timer-val" id="bf-secs">00</span>
+                  <span class="xmas-timer-lbl">Secs</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Ultra-Smooth 3D Gyroscope/Mouse Parallax Controller -->
+    <script>
+      (function initChristmas3DParallax() {
+        const scene = document.getElementById('xmas-3d-scene');
+        const card = document.getElementById('xmas-banner-card');
+        const glare = document.getElementById('xmas-glare');
+        const leftContent = document.getElementById('xmas-left-content');
+        const rightContent = document.getElementById('xmas-right-content');
+        const backMountains = document.getElementById('xmas-mountains-back');
+        const frontMountains = document.getElementById('xmas-mountains-front');
+
+        if (!scene || !card) return;
+
+        let bounds = null;
+        let mouseX = 0;
+        let mouseY = 0;
+        let currentRotateX = 0;
+        let currentRotateY = 0;
+        let targetRotateX = 0;
+        let targetRotateY = 0;
+        let isHovered = false;
+        let animFrameId = null;
+
+        function updateBounds() {
+          bounds = scene.getBoundingClientRect();
+        }
+        window.addEventListener('resize', updateBounds, { passive: true });
+        window.addEventListener('scroll', updateBounds, { passive: true });
+        updateBounds();
+
+        scene.addEventListener('mouseenter', (e) => {
+          isHovered = true;
+          updateBounds();
+          card.style.transition = 'transform 0.15s ease-out, box-shadow 0.3s ease';
+          if (!animFrameId) animFrameId = requestAnimationFrame(renderLoop);
+        });
+
+        scene.addEventListener('mousemove', (e) => {
+          if (!bounds) updateBounds();
+          const x = e.clientX - bounds.left;
+          const y = e.clientY - bounds.top;
+
+          const centerX = bounds.width / 2;
+          const centerY = bounds.height / 2;
+
+          // Gentle smooth tilt angle (-7deg to +7deg)
+          targetRotateY = ((x - centerX) / centerX) * 7.5;
+          targetRotateX = -((y - centerY) / centerY) * 6;
+
+          // Light position for glare
+          if (glare) {
+            const pctX = Math.round((x / bounds.width) * 100);
+            const pctY = Math.round((y / bounds.height) * 100);
+            glare.style.setProperty('--mouse-x', pctX + '%');
+            glare.style.setProperty('--mouse-y', pctY + '%');
+          }
+        });
+
+        scene.addEventListener('mouseleave', () => {
+          isHovered = false;
+          targetRotateX = 0;
+          targetRotateY = 0;
+          card.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+
+        function renderLoop() {
+          // Smooth Lerp (Linear Interpolation) for buttery 60/120fps motion
+          currentRotateX += (targetRotateX - currentRotateX) * 0.085;
+          currentRotateY += (targetRotateY - currentRotateY) * 0.085;
+
+          if (window.innerWidth > 960) {
+            card.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg) translateZ(0)`;
+
+            // Depth Parallax on inner layers
+            if (leftContent) {
+              leftContent.style.transform = `translateZ(35px) translateX(${(currentRotateY * 1.2).toFixed(1)}px) translateY(${(-currentRotateX * 0.8).toFixed(1)}px)`;
+            }
+            if (rightContent) {
+              rightContent.style.transform = `translateZ(40px) translateX(${(currentRotateY * 1.5).toFixed(1)}px) translateY(${(-currentRotateX * 1.0).toFixed(1)}px)`;
+            }
+            if (backMountains) {
+              backMountains.style.transform = `translateZ(-20px) translateX(${(-currentRotateY * 0.9).toFixed(1)}px) translateY(${(currentRotateX * 0.5).toFixed(1)}px) scale(1.02)`;
+            }
+            if (frontMountains) {
+              frontMountains.style.transform = `translateZ(8px) translateX(${(-currentRotateY * 0.4).toFixed(1)}px) translateY(${(currentRotateX * 0.3).toFixed(1)}px)`;
+            }
+          }
+
+          // Continue loop if hovered or still transitioning back to rest
+          if (isHovered || Math.abs(targetRotateX - currentRotateX) > 0.01 || Math.abs(targetRotateY - currentRotateY) > 0.01) {
+            animFrameId = requestAnimationFrame(renderLoop);
+          } else {
+            animFrameId = null;
+          }
+        }
+
+        // Direct explicit click bindings to guarantee 100% click execution
+        const shopDealsBtn = document.getElementById('xmas-shop-deals-btn');
+        if (shopDealsBtn) {
+          shopDealsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (typeof activateHomeBlackFridayDeals === 'function') {
+              activateHomeBlackFridayDeals();
+            }
+          });
+        }
+      })();
+    </script>
 
     <!-- ================================================================
          2. LIVE THE NEW DROP SECTION (Real-Time Database Driven)
@@ -2246,7 +2925,7 @@
           <span class="hdp-dot"></span> LIMITED
         </button>
         <button type="button" class="home-drop-pill" data-home-filter="BLACK FRIDAY" onclick="setHomeFilter(this)">
-          <span class="hdp-dot"></span> BLACK FRIDAY
+          <span class="hdp-dot" style="background:#22C55E;"></span> 🎄 CHRISTMAS DROP
         </button>
       </div>
 

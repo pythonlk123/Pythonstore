@@ -310,6 +310,7 @@
     <ul class="nav-links">
       <li><a href="index.html#new-drop">NEW DROP</a></li>
       <li><a href="shop.html" class="active">SHOP ALL</a></li>
+      <li><a href="mugs.html">MUGS</a></li>
       <li><a href="index.html#collections">COLLECTIONS</a></li>
       <li><a href="customize.html">CUSTOMIZE</a></li>
       <li><a href="offers.html">OFFERS</a></li>
@@ -346,17 +347,17 @@
     </div>
   </nav>
 </header>
-  <!-- Compact Black Friday Strip on Shop Page -->
+  <!-- Compact Christmas Strip on Shop Page -->
   <div class="bf-shop-strip-wrap" style="max-width: 1380px; margin: 24px auto 0; padding: 0 4%;">
-    <div class="bf-shop-strip" id="bf-shop-countdown-strip">
+    <div class="bf-shop-strip" id="bf-shop-countdown-strip" style="background: radial-gradient(circle at 10% 50%, rgba(21, 128, 61, 0.4), transparent 50%), linear-gradient(135deg, #07150c 0%, #151112 100%); border-color: rgba(34, 197, 94, 0.35);">
       <div class="bf-shop-strip-left">
-        <span class="bf-live-dot"></span>
-        <span id="bf-shop-label-text">BLACK FRIDAY ARCHIVE DROP STARTS IN</span>
+        <span class="bf-live-dot" style="background: #22C55E; box-shadow: 0 0 10px #22C55E;"></span>
+        <span id="bf-shop-label-text" style="color: #86EFAC;">🎄 CHRISTMAS HOLIDAY SALE IS LIVE 🎁</span>
       </div>
       <div class="bf-shop-strip-right">
         <span class="bf-shop-timer-pill" id="bf-shop-timer-text">00d : 00h : 00m : 00s</span>
-        <button type="button" class="bf-shop-deals-btn" onclick="selectShopBadge('BLACK FRIDAY')">
-          🔥 View Deals
+        <button type="button" class="bf-shop-deals-btn" onclick="selectShopBadge('BLACK FRIDAY')" style="background: linear-gradient(135deg, #15803d, #DC143C);">
+          🎄 View Deals
         </button>
       </div>
     </div>
@@ -415,6 +416,13 @@
           <span class="drawer-num">03</span>
           <i data-lucide="shirt" style="width: 18px; height: 18px;"></i>
           <span>SHOP ALL</span>
+        </div>
+      </a>
+      <a href="mugs.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">04</span>
+          <i data-lucide="coffee" style="width: 18px; height: 18px;"></i>
+          <span>MUGS</span>
         </div>
       </a>
       <a href="customize.html" class="drawer-link">
@@ -503,8 +511,8 @@
       <button class="shop-badge-pill" data-badge="LIMITED" onclick="selectShopBadge('LIMITED')">
         <span class="sbp-dot"></span> Limited
       </button>
-          <button class="shop-badge-pill" data-badge="BLACK FRIDAY" onclick="selectShopBadge('BLACK FRIDAY')" style="border-color: rgba(139, 0, 0, 0.4); color: #8B0000; font-weight: 800;">
-        <span class="sbp-dot" style="background: #8B0000;"></span> 🔥 Black Friday
+      <button class="shop-badge-pill" data-badge="BLACK FRIDAY" onclick="selectShopBadge('BLACK FRIDAY')" style="border-color: rgba(34, 197, 94, 0.4); color: #15803d; font-weight: 800;">
+        <span class="sbp-dot" style="background: #22C55E;"></span> 🎄 Christmas Deals
       </button>
     </div>
   </div>
@@ -634,7 +642,7 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const f = (params.get('filter') || '').toLowerCase();
-        if (f === 'blackfriday' && typeof selectShopBadge === 'function') {
+        if ((f === 'blackfriday' || f === 'christmas' || f === 'xmas') && typeof selectShopBadge === 'function') {
           setTimeout(() => selectShopBadge('BLACK FRIDAY'), 350);
         }
       } catch (e) {}

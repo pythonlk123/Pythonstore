@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUGS COLLECTION | PYTHON 2026 CERAMIC ARCHIVE</title>
+  <meta name="description" content="Explore bespoke ceramic mugs from PYTHON. 360-degree high-definition artwork, dishwasher and microwave safe, with interactive video reels.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anta&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --text-black: #0A0A0A;
+      --text-muted: #525B6C;
+      --dark-red: #8B0000;
+      --dark-red-hover: #A00000;
+      --dark-red-soft: rgba(139, 0, 0, 0.08);
+      --border-fine: #E5E7EB;
+      --font-headline: 'Anta', sans-serif;
+    }
+
+    body {
+      font-family: 'Anta', sans-serif !important;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden !important;
+    }
+
+    /* Page Header Banner */
+    .mug-header-banner {
+      padding: 130px 5% 35px;
+      text-align: center;
+      background: linear-gradient(180deg, #F8F9FA 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border-fine);
+      position: relative;
+    }
+    .mug-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(139, 0, 0, 0.08);
+      border: 1px solid rgba(139, 0, 0, 0.2);
+      color: var(--dark-red);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .mug-title {
+      font-family: 'Anta', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: #0A0A0A;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+    .mug-subtitle {
+      font-size: 0.96rem;
+      color: #6B7280;
+      max-width: 640px;
+      margin: 0 auto;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    /* Feature Highlights Strip */
+    .mug-features-strip {
+      max-width: 1380px;
+      margin: 24px auto 0;
+      padding: 0 4%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .mug-feat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .mug-feat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(139,0,0,0.3);
+    }
+    .mug-feat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(139,0,0,0.08);
+      color: var(--dark-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mug-feat-text h5 {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0A0A0A;
+      letter-spacing: 0.5px;
+    }
+    .mug-feat-text p {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      color: #6B7280;
+    }
+
+    /* Toolbar & Search Filters */
+    .mug-toolbar-wrap {
+      max-width: 1380px;
+      margin: 30px auto 30px;
+      padding: 0 4%;
+    }
+    .mug-search-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      flex-wrap: wrap;
+    }
+    .mug-search-input-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+    .mug-search-input-box input {
+      width: 100%;
+      padding: 12px 20px 12px 44px;
+      border-radius: 50px;
+      border: 1px solid var(--border-fine);
+      background: #F9FAFB;
+      font-family: 'Anta', sans-serif;
+      font-size: 0.88rem;
+      color: #0A0A0A;
+      outline: none;
+      box-sizing: border-box;
+      transition: all 0.25s ease;
+    }
+    .mug-search-input-box input:focus {
+      border-color: var(--dark-red);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+    }
+    .mug-search-input-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    /* Filter Pills */
+    .mug-filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .mug-pill-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .mug-pill-btn:hover {
+      border-color: #0A0A0A;
+      color: #0A0A0A;
+      background: #F9FAFB;
+    }
+    .mug-pill-btn.active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #0A0A0A;
+    }
+    .mug-pill-btn.video-filter {
+      border-color: rgba(29, 78, 216, 0.35);
+      color: #1d4ed8;
+      background: rgba(29, 78, 216, 0.05);
+    }
+    .mug-pill-btn.video-filter.active {
+      background: #1d4ed8;
+      color: #FFFFFF;
+      border-color: #1d4ed8;
+    }
+
+    /* Product Grid */
+    .mug-grid-container {
+      max-width: 1380px;
+      margin: 0 auto 70px;
+      padding: 0 4%;
+    }
+    .mug-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* Mug Card Enhancements */
+    .mug-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .mug-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+      border-color: rgba(139, 0, 0, 0.25);
+    }
+    .mug-media-wrapper {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #F8F9FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .mug-media-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 24px;
+      box-sizing: border-box;
+      transition: transform 0.4s ease;
+    }
+    .mug-card:hover .mug-media-wrapper img {
+      transform: scale(1.06);
+    }
+    .mug-video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 5;
+    }
+    .mug-video-btn-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(139, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      z-index: 6;
+    }
+    .mug-card:hover .mug-video-btn-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mug-wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-fine);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #0A0A0A;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+      z-index: 5;
+    }
+    .mug-wishlist-btn:hover {
+      background: rgba(220, 20, 60, 0.1);
+      color: #DC143C;
+      border-color: #DC143C;
+    }
+    .mug-info-box {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .mug-card-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--dark-red);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .mug-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #0A0A0A;
+      line-height: 1.3;
+    }
+    .mug-card-specs {
+      font-size: 0.74rem;
+      color: #6B7280;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mug-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+    }
+    .mug-current-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0A0A0A;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mug-old-price {
+      font-size: 0.8rem;
+      color: #9CA3AF;
+      text-decoration: line-through;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mug-btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-mug-cart {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+    .btn-mug-cart:hover {
+      background: var(--dark-red);
+    }
+    .btn-mug-quick {
+      background: #F3F4F6;
+      color: #0A0A0A;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-mug-quick:hover {
+      background: #E5E7EB;
+    }
+
+    /* Custom Mug Ordering Banner */
+    .custom-mug-cta {
+      max-width: 1380px;
+      margin: 40px auto 80px;
+      padding: 0 4%;
+    }
+    .custom-mug-box {
+      background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+      border: 1.5px solid rgba(220, 20, 60, 0.35);
+      border-radius: 20px;
+      padding: 40px 45px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .custom-mug-box::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(139,0,0,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .custom-mug-info {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+    .custom-mug-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(220, 20, 60, 0.2);
+      border: 1px solid rgba(220, 20, 60, 0.4);
+      color: #F87171;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .custom-mug-info h3 {
+      font-family: 'Anta', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin: 0 0 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+    }
+    .custom-mug-info p {
+      color: #9CA3AF;
+      font-size: 0.92rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .custom-mug-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    .btn-mug-wa {
+      background: #25D366;
+      color: #0A0A0A;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-mug-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+    .btn-mug-studio {
+      background: transparent;
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+    .btn-mug-studio:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Empty state */
+    .mug-empty-state {
+      text-align: center;
+      padding: 70px 20px;
+      background: #F9FAFB;
+      border: 1.5px dashed var(--border-fine);
+      border-radius: 16px;
+      grid-column: 1 / -1;
+    }
+    .mug-empty-icon {
+      width: 60px;
+      height: 60px;
+      color: var(--dark-red);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+    .mug-empty-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 0 0 8px;
+    }
+    .mug-empty-desc {
+      font-size: 0.88rem;
+      color: #6B7280;
+      max-width: 480px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header & Announcement Bar -->
+  <header class="site-header">
+    <div class="announcement-bar">
+      <div class="announcement-track">
+        <div class="announcement-content">
+          <span>PYTHON 2026 ARCHIVE DROP</span>
+          <span class="announcement-divider">•</span>
+          <span>BESPOKE CERAMIC MUGS • GRADE-A QUALITY</span>
+          <span class="announcement-divider">•</span>
+          <span>100% DISHWASHER &amp; MICROWAVE SAFE</span>
+          <span class="announcement-divider">•</span>
+          <span>CASH ON DELIVERY ISLAND-WIDE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Minimal Navbar -->
+    <nav id="navbar">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Python Logo">
+        <span style="font-family: var(--font-headline); font-weight: 900; letter-spacing: 3px; color: #0A0A0A;">PYTHON</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#new-drop">NEW DROP</a></li>
+        <li><a href="shop.html">SHOP ALL</a></li>
+        <li><a href="mugs.html" class="active">MUGS</a></li>
+        <li><a href="index.html#collections">COLLECTIONS</a></li>
+        <li><a href="customize.html">CUSTOMIZE</a></li>
+        <li><a href="offers.html">OFFERS</a></li>
+        <li><a href="reviews.html">REVIEWS</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <!-- Search Trigger -->
+        <button class="nav-icon-btn" onclick="openSearchModal()" title="Search Products" aria-label="Search">
+          <i data-lucide="search" style="width: 17px; height: 17px;"></i>
+        </button>
+
+        <!-- Account Link -->
+        <a href="login.html" class="nav-icon-btn" title="Account" aria-label="My Account">
+          <i data-lucide="user" style="width: 17px; height: 17px;"></i>
+        </a>
+
+        <!-- Wishlist with Live Counter -->
+        <a href="wishlist.html" class="nav-icon-btn" title="Wishlist" aria-label="Wishlist">
+          <i data-lucide="heart" style="width: 17px; height: 17px;"></i>
+          <span id="wishlist-count" class="nav-badge">0</span>
+        </a>
+
+        <!-- Cart with Live Counter -->
+        <a href="cart.html" class="nav-icon-btn" title="Cart" aria-label="Cart">
+          <i data-lucide="shopping-bag" style="width: 17px; height: 17px;"></i>
+          <span id="cart-count" class="nav-badge">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-icon-btn" id="mobile-menu-btn" aria-label="Open Menu">
+          <i data-lucide="menu" style="width: 19px; height: 19px;"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <img src="logo.png" alt="Python Logo" class="drawer-logo">
+        <div>
+          <span class="drawer-title">PYTHON</span>
+          <span class="drawer-subtitle">ARCHIVE 2026</span>
+        </div>
+      </div>
+      <button class="close-menu" id="close-menu" aria-label="Close Menu">
+        <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+      </button>
+    </div>
+
+    <div class="drawer-quick-actions">
+      <button onclick="closeMobileDrawer(); openSearchModal();" class="drawer-action-btn">
+        <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+        <span>Search</span>
+      </button>
+      <a href="wishlist.html" class="drawer-action-btn">
+        <i data-lucide="heart" style="width: 18px; height: 18px;"></i>
+        <span>Wishlist</span>
+      </a>
+      <a href="cart.html" class="drawer-action-btn">
+        <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
+        <span>Cart</span>
+      </a>
+    </div>
+
+    <div class="drawer-section-label">NAVIGATION</div>
+    <div class="drawer-links-group">
+      <a href="index.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">01</span>
+          <i data-lucide="home" style="width: 18px; height: 18px;"></i>
+          <span>HOME</span>
+        </div>
+      </a>
+      <a href="shop.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">02</span>
+          <i data-lucide="shirt" style="width: 18px; height: 18px;"></i>
+          <span>SHOP ALL</span>
+        </div>
+      </a>
+      <a href="mugs.html" class="drawer-link active">
+        <div class="drawer-link-left">
+          <span class="drawer-num">03</span>
+          <i data-lucide="coffee" style="width: 18px; height: 18px;"></i>
+          <span>MUGS</span>
+        </div>
+      </a>
+      <a href="customize.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">04</span>
+          <i data-lucide="palette" style="width: 18px; height: 18px;"></i>
+          <span>CUSTOM PRINT</span>
+        </div>
+      </a>
+      <a href="offers.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">05</span>
+          <i data-lucide="tag" style="width: 18px; height: 18px;"></i>
+          <span>OFFERS</span>
+        </div>
+      </a>
+      <a href="reviews.html" class="drawer-link">
+        <div class="drawer-link-left">
+          <span class="drawer-num">06</span>
+          <i data-lucide="message-square" style="width: 18px; height: 18px;"></i>
+          <span>REVIEWS</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Page Header Banner -->
+  <section class="mug-header-banner">
+    <div class="mug-badge">
+      <i data-lucide="coffee" style="width: 14px; height: 14px;"></i>
+      <span>PYTHON CERAMIC ARCHIVE</span>
+    </div>
+    <h1 class="mug-title">BESPOKE MUG COLLECTION</h1>
+    <p class="mug-subtitle">
+      360-degree precision wrap artwork on heavyweight grade-A ceramic. Microwave and dishwasher safe, crafted for everyday durability.
+    </p>
+  </section>
+
+  <!-- Feature Highlights Strip -->
+  <section class="mug-features-strip">
+    <div class="mug-feat-card">
+      <div class="mug-feat-icon"><i data-lucide="coffee" style="width: 18px; height: 18px;"></i></div>
+      <div class="mug-feat-text">
+        <h5>11oz &amp; 15oz Ceramic</h5>
+        <p>Premium glossy white &amp; black finish</p>
+      </div>
+    </div>
+    <div class="mug-feat-card">
+      <div class="mug-feat-icon"><i data-lucide="sparkles" style="width: 18px; height: 18px;"></i></div>
+      <div class="mug-feat-text">
+        <h5>360° Panoramic Wrap</h5>
+        <p>Vivid fade-proof HD sublimation</p>
+      </div>
+    </div>
+    <div class="mug-feat-card">
+      <div class="mug-feat-icon"><i data-lucide="shield-check" style="width: 18px; height: 18px;"></i></div>
+      <div class="mug-feat-text">
+        <h5>Microwave &amp; Dishwasher</h5>
+        <p>Long-lasting fade resistant print</p>
+      </div>
+    </div>
+    <div class="mug-feat-card">
+      <div class="mug-feat-icon"><i data-lucide="truck" style="width: 18px; height: 18px;"></i></div>
+      <div class="mug-feat-text">
+        <h5>Island-wide Delivery</h5>
+        <p>Drop-tested protective packaging</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolbar & Filters -->
+  <section class="mug-toolbar-wrap">
+    <div class="mug-search-card">
+      <div class="mug-search-input-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="mug-search-input" placeholder="Search mugs by design, colour, specs..." oninput="handleMugSearch(this.value)">
+      </div>
+
+      <div class="mug-filter-pills">
+        <button class="mug-pill-btn active" data-filter="all" onclick="selectMugFilter('all')">
+          <i data-lucide="layers" style="width: 13px; height: 13px;"></i> All Mugs
+        </button>
+        <button class="mug-pill-btn" data-filter="hot" onclick="selectMugFilter('hot')">
+          🔥 Best Sellers
+        </button>
+        <button class="mug-pill-btn" data-filter="new" onclick="selectMugFilter('new')">
+          ✨ New Drop
+        </button>
+        <button class="mug-pill-btn" data-filter="11oz" onclick="selectMugFilter('11oz')">
+          ☕ 11oz Standard
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid Container -->
+  <main class="mug-grid-container">
+    <div class="mug-product-grid" id="mugs-grid">
+      <!-- Dynamically populated from Firestore or Local Cache -->
+    </div>
+  </main>
+
+  <!-- Custom Mug Ordering Banner -->
+  <section class="custom-mug-cta">
+    <div class="custom-mug-box">
+      <div class="custom-mug-info">
+        <div class="custom-mug-badge">
+          <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+          <span>BESPOKE PRINT SERVICE</span>
+        </div>
+        <h3>PRINT YOUR CUSTOM MUG</h3>
+        <p>
+          Want your personal artwork, brand logo, anime illustration, or couple photos printed on a premium ceramic mug? Send us your image on WhatsApp for an instant 3D digital mockup.
+        </p>
+      </div>
+      <div class="custom-mug-actions">
+        <a href="https://wa.me/94757218786?text=Hi%20Python!%20I%20would%20like%20to%20order%20a%20custom%20printed%20mug." target="_blank" class="btn-mug-wa">
+          <i data-lucide="message-circle" style="width: 17px; height: 17px;"></i> WhatsApp Concierge
+        </a>
+        <a href="customize.html" class="btn-mug-studio">
+          <i data-lucide="palette" style="width: 17px; height: 17px;"></i> Custom Studio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="search-modal" onclick="closeSearchModal()">
+    <div class="modal-card" onclick="event.stopPropagation()" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 style="font-family: var(--font-headline); font-weight: 900; margin: 0;">Search Storefront</h3>
+        <button class="modal-close" onclick="closeSearchModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="modal-search-input" placeholder="Search by name, colour, size..." oninput="handleInstantSearch(this.value)" class="form-control" style="width: 100%; font-size: 1rem; padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border-fine); margin-bottom: 20px; font-family: 'Anta', sans-serif;">
+        <div id="search-results-grid" style="display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Editorial Footer -->
+  <footer class="luxury-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>PYTHON</h2>
+        <p>
+          Sri Lanka's premier avant-garde streetwear and bespoke ceramic archive. Built for those who demand heavyweight quality and unapologetic attitude.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>STOREFRONT</h4>
+        <ul>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="mugs.html">Mug Collection</a></li>
+          <li><a href="index.html#new-drop">New Releases</a></li>
+          <li><a href="customize.html">Custom Orders</a></li>
+          <li><a href="offers.html">Special Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>CLIENT SERVICES</h4>
+        <ul>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="reviews.html">Customer Reviews</a></li>
+          <li><a href="profile.html">Member Account</a></li>
+          <li><a href="database.html">Admin Database</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>VIP CONCIERGE</h4>
+        <p style="color: #9CA3AF; font-size: 0.85rem; margin-bottom: 14px;">Instant WhatsApp support for bespoke orders and wholesale inquiries:</p>
+        <a href="https://wa.me/94757218786" target="_blank" class="btn-hero-outline" style="padding: 10px 18px; font-size: 0.78rem; border-color: #333; color: #FFF; background: #161616; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border-radius: 50px;">
+          <i data-lucide="message-circle" style="color: #25D366; width: 16px;"></i> WhatsApp Support
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 PYTHON STREETWEAR &amp; CERAMICS. ALL RIGHTS RESERVED.</div>
+      <div>HEAVYWEIGHT CRAFTSMANSHIP • COLOMBO, SRI LANKA</div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Mugs Page Logic -->
+  <script>
+    let activeMugFilter = 'all';
+    let mugSearchQuery = '';
+
+    function isMugProduct(p) {
+      if (!p) return false;
+      const cat = String(p.category || '').toLowerCase();
+      const name = String(p.name || '').toLowerCase();
+      const desc = String(p.desc || '').toLowerCase();
+      const badge = String(p.badge || '').toLowerCase();
+      return cat.includes('mug') || name.includes('mug') || desc.includes('mug') || badge.includes('mug') || Boolean(p.isMug);
+    }
+
+    function selectMugFilter(filter) {
+      activeMugFilter = filter;
+      document.querySelectorAll('.mug-pill-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      filterMugs();
+    }
+
+    function handleMugSearch(query) {
+      mugSearchQuery = String(query || '').trim().toLowerCase();
+      filterMugs();
+    }
+
+    function filterMugs() {
+      const container = document.getElementById('mugs-grid');
+      if (!container) return;
+
+      // Filter products array from script.js (either synced live or cached)
+      let list = (Array.isArray(products) && products.length > 0)
+        ? products
+        : JSON.parse(localStorage.getItem('python_live_products') || '[]');
+
+      // Filter to only mugs
+      let mugList = list.filter(isMugProduct);
+
+      // If user typed a search query
+      if (mugSearchQuery) {
+        mugList = mugList.filter(p => {
+          const str = `${p.name || ''} ${p.desc || ''} ${p.category || ''} ${p.badge || ''}`.toLowerCase();
+          return str.includes(mugSearchQuery);
+        });
+      }
+
+      // Apply pill filters
+      if (activeMugFilter === 'video') {
+        mugList = mugList.filter(p => Boolean(p.videoUrl || p.video));
+      } else if (activeMugFilter === 'hot') {
+        mugList = mugList.filter(p => String(p.badge || '').toUpperCase() === 'HOT' || String(p.badge || '').toUpperCase() === 'BESTSELLER');
+      } else if (activeMugFilter === 'new') {
+        mugList = mugList.filter(p => String(p.badge || '').toUpperCase() === 'NEW DROP');
+      }
+
+      renderMugs(mugList);
+    }
+
+    function renderMugs(mugList) {
+      const container = document.getElementById('mugs-grid');
+      if (!container) return;
+
+      if (!mugList || mugList.length === 0) {
+        container.innerHTML = `
+          <div class="mug-empty-state">
+            <i data-lucide="coffee" class="mug-empty-icon"></i>
+            <h3 class="mug-empty-title">New Mug Designs Dropping Soon!</h3>
+            <p class="mug-empty-desc">
+              ${mugSearchQuery ? 'No mugs match your search keywords. Try adjusting your query.' : 'Our next limited-edition bespoke ceramic mug collection is currently in production. You can request custom mug printing directly via WhatsApp or browse our apparel collection.'}
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <a href="https://wa.me/94757218786?text=Hi%20Python!%20I%20would%20like%20to%20order%20a%20custom%20printed%20mug." target="_blank" class="btn-top primary" style="padding:11px 24px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; border-radius:8px;">
+                <i data-lucide="message-circle" style="width:16px;"></i> Order Custom Mug on WhatsApp
+              </a>
+              <a href="shop.html" class="btn-top" style="padding:11px 24px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; border-radius:8px;">
+                <i data-lucide="shirt" style="width:16px;"></i> Browse Storefront
+              </a>
+            </div>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = mugList.map(p => {
+        const images = getProductImages(p);
+        const mainImg = images[0] || 'logo.png';
+        const displayPrice = getProductDisplayPrice(p);
+        const displayOldPrice = getProductDisplayOldPrice(p);
+        const wished = typeof isInWishlist === 'function' ? isInWishlist(p.id) : false;
+
+        const specText = (p.specifications && (p.specifications['Capacity'] || p.specifications['Material']))
+          ? `${p.specifications['Capacity'] || '11oz'} • ${p.specifications['Material'] || 'Ceramic'}`
+          : '11oz Ceramic • 360° Wrap Print';
+
+        return `
+          <div class="mug-card" onclick="window.location.href='product-detail.html?id=${p.id}'">
+            <div class="mug-media-wrapper">
+              <button class="mug-wishlist-btn" onclick="event.stopPropagation(); handleMugWishlistToggle('${p.id}', this)" title="Add to Wishlist">
+                <i data-lucide="heart" style="width:17px; height:17px; ${wished ? 'fill:#DC143C; color:#DC143C;' : ''}"></i>
+              </button>
+
+              <img src="${escapeProductHtml(mainImg)}" alt="${escapeProductHtml(p.name)}" loading="lazy" onerror="this.src='logo.png'">
+            </div>
+
+            <div class="mug-info-box">
+              <span class="mug-card-kicker">${escapeProductHtml(p.badge || 'CERAMIC ARCHIVE')}</span>
+              <h3 class="mug-card-title">${escapeProductHtml(p.name)}</h3>
+              <div class="mug-card-specs">
+                <i data-lucide="coffee" style="width:13px; height:13px; color:var(--dark-red);"></i>
+                <span>${escapeProductHtml(specText)}</span>
+              </div>
+
+              <div class="mug-price-row">
+                <span class="mug-current-price">Rs. ${displayPrice.toLocaleString()}</span>
+                ${(displayOldPrice && displayOldPrice > displayPrice) ? `<span class="mug-old-price">Rs. ${displayOldPrice.toLocaleString()}</span>` : ''}
+              </div>
+
+              <div class="mug-btn-row">
+                <button type="button" class="btn-mug-cart" onclick="event.stopPropagation(); addMugToCartDirect('${escapeProductHtml(p.name)}', ${displayPrice}, '${escapeProductHtml(mainImg)}')">
+                  <i data-lucide="shopping-bag" style="width:14px; height:14px;"></i> Add to Cart
+                </button>
+                <button type="button" class="btn-mug-quick" onclick="event.stopPropagation(); window.location.href='product-detail.html?id=${p.id}'" title="View Product Details">
+                  <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function addMugToCartDirect(name, price, image) {
+      if (typeof addToCart === 'function') {
+        addToCart(name, price, image, '11oz', 'White', 1);
+      }
+    }
+
+    function handleMugWishlistToggle(productId, btn) {
+      if (typeof handleCardWishlistToggle === 'function') {
+        handleCardWishlistToggle(productId, btn);
+      }
+    }
+
+    // Listen for Firestore real-time updates
+    window.addEventListener('products-updated', () => {
+      filterMugs();
+    });
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      filterMugs();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    // Fallback timer to ensure products render once Firebase finishes loading
+    setTimeout(filterMugs, 800);
+    setTimeout(filterMugs, 1800);
+  </script>
+</body>
+</html>

@@ -2496,6 +2496,10 @@
                             <label class="form-label">Category</label>
                             <select id="form-prod-category" class="form-control">
                                 <option value="">-- No Category --</option>
+                                <option value="Mugs">☕ Mugs / Drinkware</option>
+                                <option value="T-Shirts">T-Shirts</option>
+                                <option value="Hoodies">Hoodies</option>
+                                <option value="Accessories">Accessories</option>
                             </select>
                         </div>
                         <div>
@@ -2580,6 +2584,33 @@
                                 <input type="file" id="form-size-chart-file" accept="image/*" onchange="handleSizeChartSelect(this)">
                                 <div class="admin-field-help">When added, this exact chart is shown in the product page's Size Chart bar.</div>
                                 <div id="form-size-chart-preview" class="admin-image-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-full">
+                            <label class="form-label" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                                <span>Product / Mug Video Showcase <span style="color: var(--dark-red); font-weight: 700;">(Max 50MB)</span></span>
+                                <span style="font-size: 0.72rem; color: #15803d; font-weight: 800; background: rgba(21, 128, 61, 0.1); padding: 3px 10px; border-radius: 50px;">MP4 / WebM / MOV • UP TO 50MB</span>
+                            </label>
+                            <div class="admin-upload-box" style="padding: 16px; border: 1.5px dashed var(--border); border-radius: 12px; background: #FAFAFA;">
+                                <input type="hidden" id="form-prod-videourl">
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
+                                    <input type="file" id="form-prod-video-file" accept="video/mp4,video/webm,video/quicktime,video/mov,video/*" onchange="handleProductVideoSelect(this)" style="display: none;">
+                                    <button type="button" class="btn-top" onclick="document.getElementById('form-prod-video-file').click()" style="display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; background: #FFFFFF; font-weight: 700; border: 1.5px solid var(--border);">
+                                        <i data-lucide="video" style="width: 15px;"></i> Choose Video File (Max 50MB)
+                                    </button>
+                                    <span style="font-size: 0.8rem; color: var(--text-dim);">or direct URL:</span>
+                                    <input type="url" id="form-prod-videourl-input" class="form-control" style="flex: 1; min-width: 220px;" placeholder="https://... (Direct Video URL)" oninput="handleDirectVideoUrlInput(this.value)">
+                                </div>
+                                <div class="admin-field-help">Upload a 360° showcase reel for mugs or products (max 50MB). Videos are automatically streamed on the Mugs page and Product Detail page.</div>
+                                <div id="form-prod-video-status" class="admin-upload-status" style="margin-top: 8px;"></div>
+                                <div id="form-prod-video-preview" style="margin-top: 12px; display: none;">
+                                    <div style="position: relative; max-width: 360px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); background: #000; box-shadow: 0 4px 14px rgba(0,0,0,0.1);">
+                                        <video id="form-video-player" controls playsinline preload="metadata" style="width: 100%; max-height: 220px; display: block;"></video>
+                                        <button type="button" onclick="clearProductVideo()" style="position: absolute; top: 8px; right: 8px; background: rgba(139,0,0,0.9); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);" title="Remove Video">&times;</button>
+                                    </div>
+                                    <div id="form-video-meta" style="font-size: 0.76rem; color: #525B6C; margin-top: 6px; font-weight: 600;"></div>
+                                </div>
                             </div>
                         </div>
 
@@ -3245,6 +3276,154 @@
             }
         }
 
+        // ── Product Video (Max 50MB) ─────────────────────────────────────────
+        let productVideoUrl = '';
+
+        function setProductVideo(url, metaText = '') {
+            productVideoUrl = url || '';
+            const hidden = document.getElementById('form-prod-videourl');
+            const input = document.getElementById('form-prod-videourl-input');
+            const preview = document.getElementById('form-prod-video-preview');
+            const player = document.getElementById('form-video-player');
+            const meta = document.getElementById('form-video-meta');
+
+            if (hidden) hidden.value = productVideoUrl;
+            if (input) input.value = productVideoUrl;
+
+            if (productVideoUrl) {
+                if (player) {
+                    player.src = productVideoUrl;
+                    player.load();
+                }
+                if (meta) meta.innerText = metaText || ('Attached Video: ' + (productVideoUrl.startsWith('data:') ? 'Local file uploaded' : productVideoUrl.split('/').pop().split('?')[0]));
+                if (preview) preview.style.display = 'block';
+            } else {
+                if (preview) preview.style.display = 'none';
+                if (player) {
+                    player.pause();
+                    player.removeAttribute('src');
+                    player.load();
+                }
+            }
+        }
+
+        function clearProductVideo() {
+            setProductVideo('');
+            const fileInput = document.getElementById('form-prod-video-file');
+            if (fileInput) fileInput.value = '';
+            const status = document.getElementById('form-prod-video-status');
+            if (status) {
+                status.className = 'admin-upload-status';
+                status.innerText = '';
+            }
+        }
+
+        function handleDirectVideoUrlInput(val) {
+            const clean = String(val || '').trim();
+            if (clean) {
+                setProductVideo(clean, 'Direct Video URL linked');
+            } else {
+                setProductVideo('');
+            }
+        }
+
+        async function handleProductVideoSelect(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const status = document.getElementById('form-prod-video-status');
+            const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            const MAX_VIDEO_MB = 50;
+
+            if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+                if (status) {
+                    status.className = 'admin-upload-status error';
+                    status.innerText = `❌ Video exceeds ${MAX_VIDEO_MB}MB limit (${fileSizeMB} MB). Please choose a file under 50MB.`;
+                }
+                alert(`Video size (${fileSizeMB} MB) exceeds maximum allowed 50MB limit.`);
+                input.value = '';
+                return;
+            }
+
+            if (status) {
+                status.className = 'admin-upload-status info';
+                status.innerHTML = `<span style="font-weight:700;">Uploading video (${fileSizeMB} MB)... <span id="video-upload-pct">0%</span></span>`;
+            }
+
+            try {
+                let downloadUrl = null;
+
+                // 1. Try Firebase Storage first
+                if (typeof firebase !== 'undefined' && firebase.storage) {
+                    try {
+                        const storage = firebase.storage();
+                        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+                        const ref = storage.ref(`products/videos/${Date.now()}_${safeName}`);
+                        const uploadTask = ref.put(file, { contentType: file.type || 'video/mp4' });
+
+                        await new Promise((resolve, reject) => {
+                            uploadTask.on('state_changed',
+                                (snap) => {
+                                    const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+                                    const pctEl = document.getElementById('video-upload-pct');
+                                    if (pctEl) pctEl.innerText = `${pct}%`;
+                                },
+                                (err) => reject(err),
+                                async () => {
+                                    downloadUrl = await uploadTask.snapshot.ref.getDownloadURL();
+                                    resolve();
+                                }
+                            );
+                        });
+                    } catch (fbErr) {
+                        console.warn('Firebase Storage upload failed/bypassed:', fbErr);
+                    }
+                }
+
+                // 2. Try PHP upload_video.php endpoint
+                if (!downloadUrl) {
+                    try {
+                        const formData = new FormData();
+                        formData.append('video', file);
+                        const res = await fetch('upload_video.php', { method: 'POST', body: formData });
+                        if (res.ok) {
+                            const resData = await res.json();
+                            if (resData && resData.status === 'success') {
+                                downloadUrl = resData.full_url || resData.url;
+                            }
+                        }
+                    } catch (phpErr) {
+                        console.warn('Backend PHP upload unavailable:', phpErr);
+                    }
+                }
+
+                // 3. Fallback for offline or local testing if under 25MB
+                if (!downloadUrl) {
+                    if (file.size <= 25 * 1024 * 1024) {
+                        downloadUrl = await new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onload = (e) => resolve(e.target.result);
+                            reader.readAsDataURL(file);
+                        });
+                    } else {
+                        throw new Error('Could not upload video automatically. Please verify Firebase Storage rules or paste a direct video URL.');
+                    }
+                }
+
+                setProductVideo(downloadUrl, `Video attached: ${file.name} (${fileSizeMB} MB)`);
+                if (status) {
+                    status.className = 'admin-upload-status success';
+                    status.innerText = `✅ Video ready (${fileSizeMB} MB)! Save product to publish.`;
+                }
+            } catch (err) {
+                console.error('Video upload error:', err);
+                if (status) {
+                    status.className = 'admin-upload-status error';
+                    status.innerText = `❌ ${err.message || 'Video upload failed. You can paste a direct video URL above.'}`;
+                }
+            }
+        }
+
         // ── Product option builders ─────────────────────────────────────────
         function toggleProductSize(button) {
             button.classList.toggle('active');
@@ -3364,6 +3543,7 @@
             productExtraImages = [];
             productColourOptions = [];
             productSizeChartUrl = '';
+            clearProductVideo();
             if (document.getElementById('form-prod-category')) document.getElementById('form-prod-category').value = '';
             setSelectedProductSizes(['S', 'M', 'L', 'XL']);
             setProductSpecRows({ 'Fabric': '', 'Fit': '', 'Print Technique': '' });
@@ -3408,6 +3588,10 @@
             document.getElementById('form-prod-sizechart').value = p.sizeChartImg || '';
             productSizeChartUrl = p.sizeChartImg || '';
 
+            const pVideo = p.videoUrl || p.video || '';
+            if (pVideo) setProductVideo(pVideo);
+            else clearProductVideo();
+
             const sizeKeys = Array.isArray(p.sizes) ? p.sizes : (p.sizes && typeof p.sizes === 'object' ? Object.keys(p.sizes) : ['S', 'M', 'L', 'XL']);
             setSelectedProductSizes(sizeKeys);
 
@@ -3450,6 +3634,8 @@
             const desc = document.getElementById('form-prod-desc').value.trim();
             const mainImage = document.getElementById('form-prod-img1').value.trim();
             const sizeChartImg = document.getElementById('form-prod-sizechart').value.trim();
+            const videoUrl = (document.getElementById('form-prod-videourl') ? document.getElementById('form-prod-videourl').value.trim() : '')
+                          || (document.getElementById('form-prod-videourl-input') ? document.getElementById('form-prod-videourl-input').value.trim() : '');
             const sizes = collectProductSizes();
             const specifications = collectProductSpecifications();
             const colors = productColourOptions.map(item => item.hex);
@@ -3521,6 +3707,7 @@
                 colorLabels,
                 specifications,
                 sizeChartImg,
+                videoUrl: videoUrl,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             };
 
@@ -4389,6 +4576,10 @@
             if (select) {
                 const currentVal = select.value;
                 let opts = '<option value="">-- No Category --</option>';
+                const hasMugs = liveCategories.some(c => (c.name || '').toLowerCase() === 'mugs');
+                if (!hasMugs) {
+                    opts += '<option value="Mugs">☕ Mugs / Drinkware</option>';
+                }
                 liveCategories.forEach(cat => {
                     const cName = cat.name || '';
                     opts += `<option value="${cName}">${cName}</option>`;

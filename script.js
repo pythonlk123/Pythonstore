@@ -19,8 +19,8 @@
 
 const DEFAULT_BLACK_FRIDAY_CONFIG = {
     enabled: true,
-    startDate: '2026-11-27T00:00:00+05:30',
-    endDate: '2026-11-28T00:00:00+05:30'
+    startDate: '2026-11-20T00:00:00+05:30',
+    endDate: '2027-01-05T23:59:59+05:30'
 };
 
 function getBlackFridayConfig() {
@@ -137,11 +137,11 @@ function updateAllBlackFridayCountdowns() {
     const homePill = document.getElementById('bf-home-status-pill');
     if (homePill) {
         if (t.phase === 'upcoming') {
-            homePill.innerHTML = '<span class="bf-live-dot" style="background:#FBBF24; box-shadow:0 0 10px rgba(251,191,36,0.6);"></span> BLACK FRIDAY EVENT • STARTS NOV 27';
+            homePill.innerHTML = '<span class="bf-live-dot" style="background:#FBBF24; box-shadow:0 0 10px rgba(251,191,36,0.6);"></span> 🎄 CHRISTMAS SPECIAL EVENT • COMING SOON';
         } else if (t.phase === 'live') {
-            homePill.innerHTML = '<span class="bf-live-dot" style="background:#22C55E; box-shadow:0 0 10px rgba(34,197,94,0.6);"></span> BLACK FRIDAY EVENT • LIVE NOW';
+            homePill.innerHTML = '<span class="bf-live-dot" style="background:#22C55E; box-shadow:0 0 10px #22C55E;"></span> 🎄 CHRISTMAS SPECIAL EVENT • LIVE NOW 🎁';
         } else {
-            homePill.innerHTML = '<span class="bf-live-dot" style="background:#9CA3AF;"></span> BLACK FRIDAY EVENT • CONCLUDED';
+            homePill.innerHTML = '<span class="bf-live-dot" style="background:#9CA3AF;"></span> 🎄 HOLIDAY SALE CONCLUDED';
         }
     }
 
@@ -150,7 +150,7 @@ function updateAllBlackFridayCountdowns() {
         if (t.phase === 'upcoming') {
             homeCaption.textContent = 'DROPS IN';
         } else if (t.phase === 'live') {
-            homeCaption.textContent = 'OFFER ENDS IN';
+            homeCaption.textContent = 'HOLIDAY SALE ENDS IN';
         } else {
             homeCaption.textContent = 'EVENT CONCLUDED';
         }
@@ -164,11 +164,11 @@ function updateAllBlackFridayCountdowns() {
     const shopLabel = document.getElementById('bf-shop-label-text');
     if (shopLabel) {
         if (t.phase === 'upcoming') {
-            shopLabel.textContent = 'BLACK FRIDAY ARCHIVE DROP STARTS IN';
+            shopLabel.textContent = '🎄 CHRISTMAS HOLIDAY SALE DROPS IN';
         } else if (t.phase === 'live') {
-            shopLabel.textContent = 'BLACK FRIDAY ARCHIVE DROP ENDS IN';
+            shopLabel.textContent = '🎄 CHRISTMAS HOLIDAY SALE IS LIVE 🎁';
         } else {
-            shopLabel.textContent = 'BLACK FRIDAY DROP CONCLUDED';
+            shopLabel.textContent = 'HOLIDAY SALE CONCLUDED';
         }
     }
     const shopStrip = document.getElementById('bf-shop-countdown-strip');
@@ -534,7 +534,9 @@ function escapeProductHtml(value) {
 // Function to refresh UI across any active page
 function refreshActivePageProductViews() {
     try {
-        if (typeof filterShop === 'function' && window.location.pathname.includes('shop.html')) {
+        if (typeof filterMugs === 'function' && (window.location.pathname.includes('mugs.html') || document.getElementById('mugs-grid'))) {
+            filterMugs();
+        } else if (typeof filterShop === 'function' && window.location.pathname.includes('shop.html')) {
             filterShop();
         } else if (typeof displayProducts === 'function' && document.getElementById('product-grid')) {
             displayProducts(products.filter(p => !p.isDeleted));
@@ -574,6 +576,7 @@ function initFirestoreProductSync() {
                     specifications: (data.specifications && typeof data.specifications === 'object') ? data.specifications : {},
                     price: Number(data.price) || getFirstSizePrice(normalizedSizes) || 0,
                     oldPrice: Number(data.oldPrice) || getFirstSizeOldPrice(normalizedSizes) || 0,
+                    videoUrl: data.videoUrl || data.video || '',
                     stock: data.stock !== undefined ? Number(data.stock) : 10,
                     stockStatus: data.stock === 0 ? 'out_of_stock' : (data.stockStatus || 'in_stock')
                 });
@@ -695,9 +698,9 @@ function displayProducts(filteredProducts) {
             const bfDiscountPct = regularPrice > displayPrice
                 ? Math.round(((regularPrice - displayPrice) / regularPrice) * 100)
                 : 0;
-            discountBadge = `<span class="card-bf-discount-badge" style="position: absolute; top: 12px; left: 12px; background: #0A0A0A; color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.4); padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; z-index: 10; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">🔥 BLACK FRIDAY${bfDiscountPct > 0 ? ` • ${bfDiscountPct}% OFF` : ''}</span>`;
+            discountBadge = `<span class="card-bf-discount-badge" style="position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #15803d, #DC143C); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.4); padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; z-index: 10; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(21,128,61,0.4);">🎄 CHRISTMAS DEAL${bfDiscountPct > 0 ? ` • ${bfDiscountPct}% OFF` : ''}</span>`;
         } else if (isBFTeaser && hasDeal) {
-            discountBadge = `<span class="card-bf-teaser-badge" style="position: absolute; top: 12px; left: 12px; background: rgba(139, 0, 0, 0.88); color: #FFF; border: 1px solid rgba(255, 255, 255, 0.3); padding: 5px 12px; border-radius: 50px; font-size: 0.68rem; font-weight: 800; z-index: 10; opacity: 0.65; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);" title="Unlocks Nov 27">🔒 NOV 27 DROP: Rs. ${Number(p.blackFridayPrice).toLocaleString()}</span>`;
+            discountBadge = `<span class="card-bf-teaser-badge" style="position: absolute; top: 12px; left: 12px; background: rgba(21, 128, 61, 0.9); color: #FFF; border: 1px solid rgba(255, 255, 255, 0.3); padding: 5px 12px; border-radius: 50px; font-size: 0.68rem; font-weight: 800; z-index: 10; opacity: 0.75; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);" title="Holiday Deal">🎁 HOLIDAY DROP: Rs. ${Number(p.blackFridayPrice).toLocaleString()}</span>`;
         } else if (displayOldPrice && displayOldPrice > displayPrice) {
             const discountPercent = Math.round(((displayOldPrice - displayPrice) / displayOldPrice) * 100);
             discountBadge = `<span class="card-discount-badge">${discountPercent}% OFF</span>`;

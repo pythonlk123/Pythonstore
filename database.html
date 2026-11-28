@@ -2458,28 +2458,28 @@
                             <input type="number" id="form-prod-oldprice" class="form-control" placeholder="2900" min="0">
                         </div>
 
-                        <!-- Black Friday Pricing & Promotion Configuration -->
-                        <div class="form-full" style="background: linear-gradient(135deg, rgba(139,0,0,0.06) 0%, rgba(10,10,10,0.04) 100%); border: 1.5px solid rgba(220,20,60,0.35); border-radius: 12px; padding: 14px 16px; margin: 4px 0 8px;">
+                        <!-- Christmas / Festive Pricing & Promotion Configuration -->
+                        <div class="form-full" style="background: linear-gradient(135deg, rgba(21,128,61,0.06) 0%, rgba(139,0,0,0.05) 100%); border: 1.5px solid rgba(21,128,61,0.35); border-radius: 12px; padding: 14px 16px; margin: 4px 0 8px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                                 <label for="form-prod-is-blackfriday" style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 800; font-size: 0.88rem; color: #111827; margin: 0;">
-                                    <input type="checkbox" id="form-prod-is-blackfriday" style="width: 20px; height: 20px; accent-color: #DC143C; cursor: pointer;" onchange="toggleBlackFridayPriceField(this.checked)">
+                                    <input type="checkbox" id="form-prod-is-blackfriday" style="width: 20px; height: 20px; accent-color: #15803d; cursor: pointer;" onchange="toggleBlackFridayPriceField(this.checked)">
                                     <span style="display: flex; align-items: center; gap: 6px;">
-                                        <span style="background: #111827; color: #FBBF24; font-size: 0.65rem; font-weight: 900; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.8px;">BLACK FRIDAY</span>
-                                        Tick to enable Black Friday Price Down
+                                        <span style="background: #15803d; color: #FFFFFF; font-size: 0.65rem; font-weight: 900; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.8px;">🎄 CHRISTMAS OFFER</span>
+                                        Tick to enable Christmas / Holiday Sale Price
                                     </span>
                                 </label>
-                                <span id="form-bf-discount-preview" style="display: none; font-size: 0.76rem; font-weight: 800; color: #DC143C; background: #FFF; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(220,20,60,0.3);">
+                                <span id="form-bf-discount-preview" style="display: none; font-size: 0.76rem; font-weight: 800; color: #15803d; background: #FFF; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(21,128,61,0.3);">
                                     0% OFF
                                 </span>
                             </div>
                             <div id="form-bf-price-wrap" style="display: none;">
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center;">
                                     <div>
-                                        <label class="form-label" style="margin-bottom: 4px;">Black Friday Sale Price (LKR) *</label>
+                                        <label class="form-label" style="margin-bottom: 4px;">Christmas Sale Price (LKR) *</label>
                                         <input type="number" id="form-prod-bfprice" class="form-control" placeholder="e.g. 1950" min="0" oninput="updateBfDiscountPreview()">
                                     </div>
                                     <div style="font-size: 0.74rem; color: #4B5563; line-height: 1.45; padding-top: 14px;">
-                                        ⚡ Product cards will display the exclusive <strong>BLACK FRIDAY</strong> badge. When Black Friday ends (2026/11/27), this price automatically deactivates and reverts to the regular Selling Price.
+                                        🎄 Product cards will display the festive <strong>CHRISTMAS OFFER</strong> badge and special holiday price.
                                     </div>
                                 </div>
                             </div>
@@ -2492,8 +2492,12 @@
 
                         <div>
                             <label class="form-label">Category</label>
-                            <select id="form-prod-category" class="form-control">
+                            <select id="form-prod-category" class="form-control" onchange="handleCategorySelection(this.value)">
                                 <option value="">-- No Category --</option>
+                                <option value="Mugs">☕ Mugs / Drinkware</option>
+                                <option value="T-Shirts">T-Shirts</option>
+                                <option value="Hoodies">Hoodies</option>
+                                <option value="Accessories">Accessories</option>
                             </select>
                         </div>
                         <div>
@@ -2536,7 +2540,7 @@
                         </div>
 
                         <div class="form-full">
-                            <label class="form-label">Available Sizes *</label>
+                            <label class="form-label" id="form-size-label">Available Sizes *</label>
                             <div class="admin-choice-row" id="form-size-choices">
                                 <button type="button" class="admin-choice" data-size="XS" onclick="toggleProductSize(this)">XS</button>
                                 <button type="button" class="admin-choice" data-size="S" onclick="toggleProductSize(this)">S</button>
@@ -2548,7 +2552,7 @@
                                 <button type="button" class="admin-choice" data-size="Free" onclick="toggleProductSize(this)">FREE</button>
                             </div>
                             <input type="text" id="form-prod-custom-sizes" class="form-control" style="margin-top: 10px;" placeholder="Extra sizes (optional): 4XL, 40, 42, Custom">
-                            <div class="admin-field-help">Selected sizes are stored in the Firestore product document and shown on the storefront.</div>
+                            <div class="admin-field-help" id="form-size-help">Selected sizes are stored in the Firestore product document and shown on the storefront.</div>
                         </div>
 
                         <div class="form-full">
@@ -2565,14 +2569,14 @@
                         </div>
 
                         <div class="form-full">
-                            <label class="form-label">Specifications</label>
+                            <label class="form-label" id="form-specs-label">Specifications</label>
                             <div id="form-spec-list" class="admin-spec-list"></div>
                             <button type="button" class="btn-top admin-add-spec" onclick="addProductSpecRow()">
                                 <i data-lucide="plus" style="width: 14px;"></i> Add Specification
                             </button>
                         </div>
 
-                        <div class="form-full">
+                        <div class="form-full" id="form-size-chart-wrap">
                             <label class="form-label">Size Chart Image <span style="color: var(--text-dim); font-weight: 600;">(optional)</span></label>
                             <div class="admin-upload-box">
                                 <input type="file" id="form-size-chart-file" accept="image/*" onchange="handleSizeChartSelect(this)">
@@ -2974,8 +2978,8 @@
                             <div style="font-weight: 900; color: #0A0A0A; font-family: var(--font-mono);">Rs. ${(p.price || 0).toLocaleString()}</div>
                             ${p.oldPrice ? `<div style="text-decoration: line-through; color: var(--text-dim); font-size: 0.72rem;">Rs. ${p.oldPrice.toLocaleString()}</div>` : ''}
                             ${(p.isBlackFriday && p.blackFridayPrice) ? `
-                                <div style="display:inline-flex;align-items:center;gap:4px;background:#111827;color:#FBBF24;padding:2px 7px;border-radius:4px;font-size:0.68rem;font-weight:800;margin-top:4px;font-family:var(--font-mono);" title="Black Friday Sale Price active until 2026/11/27">
-                                    🔥 BF: Rs. ${Number(p.blackFridayPrice).toLocaleString()}
+                                <div style="display:inline-flex;align-items:center;gap:4px;background:#15803d;color:#FFFFFF;padding:2px 7px;border-radius:4px;font-size:0.68rem;font-weight:800;margin-top:4px;font-family:var(--font-mono);" title="Christmas Sale Price active">
+                                    🎄 XMAS: Rs. ${Number(p.blackFridayPrice).toLocaleString()}
                                 </div>
                             ` : ''}
                         </td>
@@ -3243,6 +3247,68 @@
             }
         }
 
+        // ── Dynamic Category Selector (Apparel vs Mugs) ─────────────────────
+        function handleCategorySelection(cat) {
+            const isMug = String(cat || '').toLowerCase().includes('mug');
+            const sizeLabel = document.getElementById('form-size-label');
+            const sizeChoices = document.getElementById('form-size-choices');
+            const sizeHelp = document.getElementById('form-size-help');
+            const customSizes = document.getElementById('form-prod-custom-sizes');
+            const sizeChartWrap = document.getElementById('form-size-chart-wrap');
+            const desc = document.getElementById('form-prod-desc');
+
+            if (isMug) {
+                if (sizeLabel) sizeLabel.innerText = "Available Mug Sizes / Capacity *";
+                if (sizeHelp) sizeHelp.innerText = "Select available ceramic mug capacities (e.g. 11oz Standard, 15oz Jumbo).";
+                if (customSizes) customSizes.placeholder = "Extra mug sizes (optional): e.g. 12oz, Espresso, Custom";
+                if (sizeChartWrap) sizeChartWrap.style.display = 'none';
+
+                if (sizeChoices) {
+                    sizeChoices.innerHTML = `
+                        <button type="button" class="admin-choice active" data-size="11oz" onclick="toggleProductSize(this)">11oz (Standard 325ml)</button>
+                        <button type="button" class="admin-choice" data-size="15oz" onclick="toggleProductSize(this)">15oz (Jumbo 450ml)</button>
+                        <button type="button" class="admin-choice" data-size="Magic Mug" onclick="toggleProductSize(this)">Magic Mug (11oz)</button>
+                        <button type="button" class="admin-choice" data-size="Travel Mug" onclick="toggleProductSize(this)">Travel Mug (16oz)</button>
+                        <button type="button" class="admin-choice" data-size="Standard" onclick="toggleProductSize(this)">Standard Size</button>
+                    `;
+                }
+
+                // Pre-populate mug specs if empty
+                const currentSpecs = collectProductSpecifications();
+                if (!currentSpecs['Capacity'] && !currentSpecs['Material']) {
+                    setProductSpecRows({
+                        'Capacity': '11oz (325ml)',
+                        'Material': 'Grade-A Ceramic',
+                        'Finish': 'High-Gloss White',
+                        'Print Technique': '360° Sublimation Wrap',
+                        'Dishwasher & Microwave': '100% Safe'
+                    });
+                }
+
+                if (desc && !desc.value.trim()) {
+                    desc.value = "Premium Grade-A ceramic mug engineered for daily durability. Features 360-degree vibrant wrap print, comfortable C-handle grip, and 100% microwave and dishwasher safe build.";
+                }
+            } else {
+                if (sizeLabel) sizeLabel.innerText = "Available Sizes *";
+                if (sizeHelp) sizeHelp.innerText = "Selected sizes are stored in the Firestore product document and shown on the storefront.";
+                if (customSizes) customSizes.placeholder = "Extra sizes (optional): 4XL, 40, 42, Custom";
+                if (sizeChartWrap) sizeChartWrap.style.display = 'block';
+
+                if (sizeChoices) {
+                    sizeChoices.innerHTML = `
+                        <button type="button" class="admin-choice" data-size="XS" onclick="toggleProductSize(this)">XS</button>
+                        <button type="button" class="admin-choice" data-size="S" onclick="toggleProductSize(this)">S</button>
+                        <button type="button" class="admin-choice active" data-size="M" onclick="toggleProductSize(this)">M</button>
+                        <button type="button" class="admin-choice active" data-size="L" onclick="toggleProductSize(this)">L</button>
+                        <button type="button" class="admin-choice active" data-size="XL" onclick="toggleProductSize(this)">XL</button>
+                        <button type="button" class="admin-choice" data-size="2XL" onclick="toggleProductSize(this)">2XL</button>
+                        <button type="button" class="admin-choice" data-size="3XL" onclick="toggleProductSize(this)">3XL</button>
+                        <button type="button" class="admin-choice" data-size="Free" onclick="toggleProductSize(this)">FREE</button>
+                    `;
+                }
+            }
+        }
+
         // ── Product option builders ─────────────────────────────────────────
         function toggleProductSize(button) {
             button.classList.toggle('active');
@@ -3363,6 +3429,7 @@
             productColourOptions = [];
             productSizeChartUrl = '';
             if (document.getElementById('form-prod-category')) document.getElementById('form-prod-category').value = '';
+            handleCategorySelection('');
             setSelectedProductSizes(['S', 'M', 'L', 'XL']);
             setProductSpecRows({ 'Fabric': '', 'Fit': '', 'Print Technique': '' });
             renderProductColours();
@@ -3397,7 +3464,9 @@
             toggleBlackFridayPriceField(isBF);
             updateBfDiscountPreview();
 
-            if (document.getElementById('form-prod-category')) document.getElementById('form-prod-category').value = p.category || '';
+            const cat = p.category || '';
+            if (document.getElementById('form-prod-category')) document.getElementById('form-prod-category').value = cat;
+            handleCategorySelection(cat);
             document.getElementById('form-prod-desc').value = p.desc || '';
 
             const images = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
@@ -3406,7 +3475,9 @@
             document.getElementById('form-prod-sizechart').value = p.sizeChartImg || '';
             productSizeChartUrl = p.sizeChartImg || '';
 
-            const sizeKeys = Array.isArray(p.sizes) ? p.sizes : (p.sizes && typeof p.sizes === 'object' ? Object.keys(p.sizes) : ['S', 'M', 'L', 'XL']);
+            const isMugCat = String(cat).toLowerCase().includes('mug');
+            const defaultSizes = isMugCat ? ['11oz'] : ['S', 'M', 'L', 'XL'];
+            const sizeKeys = Array.isArray(p.sizes) ? p.sizes : (p.sizes && typeof p.sizes === 'object' ? Object.keys(p.sizes) : defaultSizes);
             setSelectedProductSizes(sizeKeys);
 
             productColourOptions = (Array.isArray(p.colors) ? p.colors : []).map(hex => ({
@@ -3447,7 +3518,9 @@
             const category = document.getElementById('form-prod-category') ? document.getElementById('form-prod-category').value.trim() : '';
             const desc = document.getElementById('form-prod-desc').value.trim();
             const mainImage = document.getElementById('form-prod-img1').value.trim();
-            const sizeChartImg = document.getElementById('form-prod-sizechart').value.trim();
+            const sizeChartImg = document.getElementById('form-size-chart-wrap').style.display !== 'none'
+                ? document.getElementById('form-prod-sizechart').value.trim()
+                : '';
             const sizes = collectProductSizes();
             const specifications = collectProductSpecifications();
             const colors = productColourOptions.map(item => item.hex);
@@ -4387,6 +4460,10 @@
             if (select) {
                 const currentVal = select.value;
                 let opts = '<option value="">-- No Category --</option>';
+                const hasMugs = liveCategories.some(c => (c.name || '').toLowerCase() === 'mugs');
+                if (!hasMugs) {
+                    opts += '<option value="Mugs">☕ Mugs / Drinkware</option>';
+                }
                 liveCategories.forEach(cat => {
                     const cName = cat.name || '';
                     opts += `<option value="${cName}">${cName}</option>`;
