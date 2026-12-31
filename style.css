@@ -8503,3 +8503,220 @@ nav#navbar .nav-icons > a[href*="facebook"] i {
 .product-card:hover .bf-card-price-preview {
   opacity: 0.85;
 }
+
+/* ============================================================================
+   NEW YEAR 2027 — MAIN HEADER FIREWORKS & PROFESSIONAL WISH MODAL
+   (Auto-stops on 2027-01-20)
+   ============================================================================ */
+.site-header {
+  overflow: hidden;
+}
+
+.ny-header-fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  display: block;
+}
+
+.ny2027-wish-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+}
+
+.ny2027-wish-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ny2027-wish-modal {
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+  border: 1px solid #E5E7EB;
+  border-top: 3px solid #8B0000;
+  border-radius: 16px;
+  padding: 42px 36px 34px;
+  text-align: center;
+  color: #0A0A0A;
+  box-shadow:
+    0 28px 70px rgba(10, 10, 10, 0.16),
+    0 4px 16px rgba(10, 10, 10, 0.06);
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ny2027-wish-overlay.is-visible .ny2027-wish-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ny2027-wish-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.ny2027-wish-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ny2027-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ny2027-close-btn:hover {
+  background: #0A0A0A;
+  border-color: #0A0A0A;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.ny2027-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.ny2027-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8B0000;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.45);
+}
+
+.ny2027-year {
+  font-family: 'Anta', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 7px;
+  line-height: 1;
+  margin: 0 0 8px;
+  background: linear-gradient(135deg, #0A0A0A 0%, #8B0000 62%, #B45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ny2027-title {
+  font-family: 'Anta', sans-serif;
+  font-size: clamp(1.1rem, 3.4vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #0A0A0A;
+  margin: 0 0 14px;
+}
+
+.ny2027-divider {
+  width: 52px;
+  height: 2px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, #8B0000, #D97706, transparent);
+}
+
+.ny2027-message {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: #4B5563;
+  margin: 0 0 26px;
+}
+
+.ny2027-message strong {
+  color: #0A0A0A;
+  font-weight: 700;
+}
+
+.ny2027-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+  padding: 13px 24px;
+  border-radius: 10px;
+  border: 1px solid #0A0A0A;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  font-family: 'Anta', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(10, 10, 10, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ny2027-cta-btn:hover {
+  background: #8B0000;
+  border-color: #8B0000;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(139, 0, 0, 0.24);
+}
+
+.ny2027-signature {
+  margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 1.6px;
+  color: #6B7280;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .ny2027-wish-modal {
+    padding: 34px 20px 26px;
+    border-radius: 16px;
+  }
+}

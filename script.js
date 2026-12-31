@@ -581,6 +581,7 @@ function initFirestoreProductSync() {
                     stockStatus: data.stock === 0 ? 'out_of_stock' : (data.stockStatus || 'in_stock')
                 });
             });
+            window.firestoreProductError = null;
             products = liveProducts;
             if (products.length > 0) {
                 localStorage.setItem('python_live_products', JSON.stringify(products));
@@ -597,7 +598,11 @@ function initFirestoreProductSync() {
                 console.log('ℹ️ Firestore collection "products" is currently empty. Add a product from database.html');
             }
         }, err => {
-            console.warn('Firestore live listener notice:', err);
+            window.firestoreProductError = err;
+            console.error('Firestore products sync error:', err);
+            try {
+                window.dispatchEvent(new CustomEvent('products-error', { detail: err }));
+            } catch (e) {}
         });
     }
 }
@@ -3134,4 +3139,338 @@ document.addEventListener('DOMContentLoaded', () => {
     // Always show header - never hide on scroll
     nav.classList.remove('hide-nav');
     nav.classList.add('show-nav');
+})();
+
+// ============================================================================
+// NEW YEAR 2027 — PROFESSIONAL GREETING & CONTINUOUS MAIN HEADER FIREWORKS
+// Automatically stops on 2027-01-20 (00:00:00 +05:30)
+// ============================================================================
+(function () {
+    const NY2027_END_MS = new Date('2027-01-20T00:00:00+05:30').getTime();
+    const WISH_SESSION_KEY = 'python_ny2027_wish_seen';
+
+    function isNewYear2027Active() {
+        return !isNaN(NY2027_END_MS) && Date.now() < NY2027_END_MS;
+    }
+
+    // ------------------------------------------------------------------------
+    // 1. CONTINUOUS FIREWORKS IN MAIN HEADER (header.site-header)
+    // ------------------------------------------------------------------------
+    function initHeaderFireworks() {
+        if (!isNewYear2027Active()) return;
+
+        const header = document.querySelector('header.site-header');
+        if (!header || header.querySelector('.ny-header-fireworks-canvas')) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'ny-header-fireworks-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        header.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rafId = null;
+        let resizeObserver = null;
+        let lastSpawnTime = 0;
+        let nextSpawnDelay = 420;
+        const particles = [];
+
+        const palette = [
+            '#D97706', // Rich Gold
+            '#F59E0B', // Amber Gold
+            '#FBBF24', // Champagne Gold
+            '#DC143C', // Crimson Red
+            '#8B0000', // Python Dark Red
+            '#EA580C', // Warm Ember
+            '#E11D48'  // Ruby Spark
+        ];
+
+        function resizeCanvas() {
+            const rect = header.getBoundingClientRect();
+            width = Math.max(1, Math.floor(rect.width));
+            height = Math.max(1, Math.floor(rect.height));
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function spawnBurst(cx, cy) {
+            const count = 20 + Math.floor(Math.random() * 12);
+            const baseColor = palette[Math.floor(Math.random() * palette.length)];
+            const accentColor = palette[Math.floor(Math.random() * palette.length)];
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = 1.1 + Math.random() * 2.4;
+                particles.push({
+                    x: cx,
+                    y: cy,
+                    prevX: cx,
+                    prevY: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.35,
+                    alpha: 1,
+                    decay: 0.016 + Math.random() * 0.014,
+                    size: 1.4 + Math.random() * 1.4,
+                    color: i % 3 === 0 ? accentColor : baseColor
+                });
+            }
+        }
+
+        function cleanup() {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (resizeObserver) {
+                resizeObserver.disconnect();
+                resizeObserver = null;
+            }
+            window.removeEventListener('resize', resizeCanvas);
+            if (canvas.parentNode) {
+                canvas.parentNode.removeChild(canvas);
+            }
+        }
+
+        function animate(now) {
+            if (!isNewYear2027Active()) {
+                cleanup();
+                return;
+            }
+
+            rafId = requestAnimationFrame(animate);
+
+            if (document.hidden || width <= 0 || height <= 0) {
+                return;
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (now - lastSpawnTime >= nextSpawnDelay && particles.length < 180) {
+                const bx = width * (0.06 + Math.random() * 0.88);
+                const by = height * (0.16 + Math.random() * 0.64);
+                spawnBurst(bx, by);
+                lastSpawnTime = now;
+                nextSpawnDelay = 380 + Math.random() * 520;
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.prevX = p.x;
+                p.prevY = p.y;
+                p.vx *= 0.965;
+                p.vy = p.vy * 0.965 + 0.038;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0.02) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth = p.size;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(p.prevX, p.prevY);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        resizeCanvas();
+        if (typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(resizeCanvas);
+            resizeObserver.observe(header);
+        }
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
+        // Initial celebratory burst on load
+        spawnBurst(width * 0.25, height * 0.45);
+        spawnBurst(width * 0.75, height * 0.5);
+        rafId = requestAnimationFrame(animate);
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. PROFESSIONAL HAPPY NEW YEAR 2027 WISH MODAL ON SITE OPEN
+    // ------------------------------------------------------------------------
+    function initNewYear2027Wish() {
+        if (!isNewYear2027Active()) return;
+
+        try {
+            if (sessionStorage.getItem(WISH_SESSION_KEY) === '1') return;
+        } catch (e) {
+            // Ignore storage access errors in restricted contexts
+        }
+
+        if (document.getElementById('ny2027-wish-overlay')) return;
+
+        const overlay = document.createElement('div');
+        overlay.id = 'ny2027-wish-overlay';
+        overlay.className = 'ny2027-wish-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'ny2027-wish-title');
+
+        overlay.innerHTML =
+            '<div class="ny2027-wish-modal">' +
+                '<canvas class="ny2027-wish-canvas" aria-hidden="true"></canvas>' +
+                '<button type="button" class="ny2027-close-btn" aria-label="Close New Year greeting">&times;</button>' +
+                '<div class="ny2027-wish-content">' +
+                    '<div class="ny2027-badge">' +
+                        '<span class="ny2027-badge-dot"></span>' +
+                        '<span>01 JAN 2027 &bull; PYTHON ARCHIVE</span>' +
+                    '</div>' +
+                    '<div class="ny2027-year">2027</div>' +
+                    '<h2 id="ny2027-wish-title" class="ny2027-title">Happy New Year</h2>' +
+                    '<div class="ny2027-divider"></div>' +
+                    '<p class="ny2027-message">' +
+                        'May <strong>2027</strong> bring you bold vision, timeless style, and remarkable milestones. ' +
+                        'Thank you for being part of the <strong>PYTHON</strong> journey &mdash; we look forward to crafting another year of uncompromising quality with you.' +
+                    '</p>' +
+                    '<button type="button" class="ny2027-cta-btn">Continue to Store</button>' +
+                    '<div class="ny2027-signature">With warmest regards &mdash; Team PYTHON</div>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(overlay);
+
+        const modalCanvas = overlay.querySelector('.ny2027-wish-canvas');
+        const mCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+        let modalRaf = null;
+        const sparks = [];
+
+        function resizeModalCanvas() {
+            if (!modalCanvas || !mCtx) return;
+            const box = modalCanvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            modalCanvas.width = Math.max(1, Math.floor(box.width * dpr));
+            modalCanvas.height = Math.max(1, Math.floor(box.height * dpr));
+            mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function spawnModalSpark() {
+            if (!modalCanvas) return;
+            const w = modalCanvas.parentElement.clientWidth || 460;
+            const h = modalCanvas.parentElement.clientHeight || 360;
+            const colors = ['#D97706', '#B45309', '#8B0000', '#DC143C'];
+            const cx = w * (0.15 + Math.random() * 0.7);
+            const cy = h * (0.15 + Math.random() * 0.55);
+            for (let i = 0; i < 16; i++) {
+                const a = (Math.PI * 2 * i) / 16 + Math.random() * 0.2;
+                const s = 0.7 + Math.random() * 1.6;
+                sparks.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(a) * s,
+                    vy: Math.sin(a) * s,
+                    alpha: 0.9,
+                    decay: 0.015 + Math.random() * 0.012,
+                    r: 1 + Math.random() * 1.2,
+                    color: colors[i % colors.length]
+                });
+            }
+        }
+
+        let lastModalSpawn = 0;
+        function animateModal(ts) {
+            if (!overlay.classList.contains('is-visible')) return;
+            modalRaf = requestAnimationFrame(animateModal);
+            if (!mCtx || document.hidden) return;
+
+            const w = modalCanvas.parentElement.clientWidth || 460;
+            const h = modalCanvas.parentElement.clientHeight || 360;
+            mCtx.clearRect(0, 0, w, h);
+
+            if (ts - lastModalSpawn > 900 && sparks.length < 100) {
+                spawnModalSpark();
+                lastModalSpawn = ts;
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const sp = sparks[i];
+                sp.vx *= 0.97;
+                sp.vy = sp.vy * 0.97 + 0.02;
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.alpha -= sp.decay;
+                if (sp.alpha <= 0.02) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+                mCtx.save();
+                mCtx.globalAlpha = sp.alpha;
+                mCtx.fillStyle = sp.color;
+                mCtx.beginPath();
+                mCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                mCtx.fill();
+                mCtx.restore();
+            }
+        }
+
+        function closeWishModal() {
+            overlay.classList.remove('is-visible');
+            if (modalRaf !== null) {
+                cancelAnimationFrame(modalRaf);
+                modalRaf = null;
+            }
+            document.removeEventListener('keydown', onKeyDown);
+            try {
+                sessionStorage.setItem(WISH_SESSION_KEY, '1');
+            } catch (e) {}
+            setTimeout(() => {
+                if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+            }, 420);
+        }
+
+        function onKeyDown(e) {
+            if (e.key === 'Escape') closeWishModal();
+        }
+
+        const closeBtn = overlay.querySelector('.ny2027-close-btn');
+        const ctaBtn = overlay.querySelector('.ny2027-cta-btn');
+        if (closeBtn) closeBtn.addEventListener('click', closeWishModal);
+        if (ctaBtn) ctaBtn.addEventListener('click', closeWishModal);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeWishModal();
+        });
+        document.addEventListener('keydown', onKeyDown);
+
+        setTimeout(() => {
+            if (!isNewYear2027Active()) {
+                closeWishModal();
+                return;
+            }
+            overlay.classList.add('is-visible');
+            resizeModalCanvas();
+            spawnModalSpark();
+            modalRaf = requestAnimationFrame(animateModal);
+        }, 350);
+    }
+
+    function bootNewYear2027() {
+        if (!isNewYear2027Active()) return;
+        initHeaderFireworks();
+        initNewYear2027Wish();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootNewYear2027);
+    } else {
+        bootNewYear2027();
+    }
 })();
